@@ -1,0 +1,14 @@
+{
+  "name": "claude-model-advisor",
+  "description": "Benchmark-backed model and effort advisor for Claude Code",
+  "owner": {
+    "name": "claude-model-advisor maintainers"
+  },
+  "plugins": [
+    {
+      "name": "model-advisor",
+      "source": "./plugins/model-advisor",
+      "description": "Recommend and safely apply Claude Code model + effort settings (consent, backup, rollback)"
+    }
+  ]
+}

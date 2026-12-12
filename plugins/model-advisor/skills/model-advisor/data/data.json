@@ -1,0 +1,4911 @@
+{
+ "schema_version": 1,
+ "dataset": "claude-code-model-effort-guide",
+ "as_of": "2026-12-12",
+ "stale_after_days": 60,
+ "scope_ko": "Claude Code 에서 고를 수 있는 대표 모델 4종(Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5)",
+ "extension_note": "vendors[] 에 openai·google 을 같은 구조로 추가하면 다음 편(Gemini·GPT)으로 확장된다. 측정값은 condition 단위로만 비교한다.",
+ "rules": [
+  "같은 condition 의 측정값만 한 그래프에 그린다.",
+  "공개되지 않은 값은 score=null, status='비공개'.",
+  "vendor(자사 발표) / operator(벤치마크 운영처) / self-run 을 구분한다."
+ ],
+ "vendors": [
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "product": "Claude Code",
+   "models": [
+    {
+     "id": "claude-fable-5-2",
+     "name": "Claude Fable 5.2",
+     "line": "fable",
+     "alias_claude_code": "fable",
+     "released": "2026-11-09",
+     "role_ko": "가장 어려운 추론·장시간 자율 작업용 최상위 모델",
+     "role_en": "Top tier for demanding reasoning and long-horizon agentic work",
+     "price_usd_per_mtok": {
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.2,
+      "cache_write_5m": 10,
+      "cache_write_1h": 16,
+      "batch_input": 4,
+      "batch_output": 20,
+      "fast_mode_input": 16,
+      "fast_mode_output": 80
+     },
+     "context_tokens": 1000000,
+     "max_output_tokens": 128000,
+     "effort_levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "default_effort": {
+      "api": "high",
+      "claude_code": "medium"
+     },
+     "thinking": "adaptive, always on",
+     "evidence": [
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Fable 5.2 | $8 / MTok | $10 / MTok | $16 / MTok | $0.20 / MTok<sup>1</sup> | $40 / MTok |"
+      },
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |"
+      },
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Fable 5.2 | $4 / MTok | $20 / MTok |"
+      },
+      {
+       "source": "docs_release",
+       "quote": "We’ve launched **Claude Fable 5.2** (`claude-fable-5-2`)"
+      }
+     ]
+    },
+    {
+     "id": "claude-opus-5-5",
+     "name": "Claude Opus 5.5",
+     "line": "opus",
+     "alias_claude_code": "opus",
+     "released": "2026-09-22",
+     "role_ko": "대부분의 코딩·복잡한 작업의 기본 출발점(기본 모델)",
+     "role_en": "Recommended starting point for most coding and complex work (default model)",
+     "price_usd_per_mtok": {
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write_5m": 5,
+      "cache_write_1h": 8,
+      "batch_input": 2,
+      "batch_output": 10,
+      "fast_mode_input": 8,
+      "fast_mode_output": 40
+     },
+     "context_tokens": 1000000,
+     "max_output_tokens": 128000,
+     "effort_levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "default_effort": {
+      "api": "medium",
+      "claude_code": "medium"
+     },
+     "thinking": "adaptive, always on",
+     "evidence": [
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Opus 5.5 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |"
+      },
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |"
+      },
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Opus 5.5 | $2 / MTok | $10 / MTok |"
+      },
+      {
+       "source": "docs_release",
+       "quote": "We’ve launched **Claude Opus 5.5** (`claude-opus-5-5`)"
+      }
+     ]
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "name": "Claude Sonnet 5.5",
+     "line": "sonnet",
+     "alias_claude_code": "sonnet",
+     "released": "2026-09-28",
+     "role_ko": "속도와 지능의 균형, 범위가 분명한 일상 작업",
+     "role_en": "Best combination of speed and intelligence for well-scoped everyday work",
+     "price_usd_per_mtok": {
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write_5m": 2.5,
+      "cache_write_1h": 4,
+      "batch_input": 1,
+      "batch_output": 5
+     },
+     "context_tokens": 1000000,
+     "max_output_tokens": 128000,
+     "effort_levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "default_effort": {
+      "api": "high",
+      "claude_code": "medium"
+     },
+     "thinking": "adaptive (can't be disabled; between_tools on API)",
+     "evidence": [
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Sonnet 5.5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |"
+      },
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Sonnet 5.5 | $1 / MTok | $5 / MTok |"
+      },
+      {
+       "source": "docs_release",
+       "quote": "We’ve launched **Claude Sonnet 5.5** (`claude-sonnet-5-5`)"
+      }
+     ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5",
+     "line": "haiku",
+     "alias_claude_code": "haiku",
+     "released": "2026-10-07",
+     "role_ko": "대량·저지연 작업(분류·요약·추출·서브에이전트)",
+     "role_en": "High-volume, latency-sensitive work (classification, summaries, subagents)",
+     "price_usd_per_mtok": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_read": 0.01,
+      "cache_write_5m": 0.125,
+      "cache_write_1h": 0.2,
+      "batch_input": 0.05,
+      "batch_output": 0.25,
+      "over_100k_prompt": {
+       "input": 0.5,
+       "output": 2.5,
+       "cache_read": 0.05
+      }
+     },
+     "context_tokens": 1000000,
+     "max_output_tokens": 128000,
+     "effort_levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "default_effort": {
+      "api": "medium",
+      "claude_code": "medium"
+     },
+     "thinking": "adaptive, on by default",
+     "evidence": [
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok | $0.125 / MTok | $0.20 / MTok | $0.01 / MTok | $0.50 / MTok |"
+      },
+      {
+       "source": "docs_pricing",
+       "quote": "| Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.50 / MTok | $0.625 / MTok | $1 / MTok | $0.05 / MTok | $2.50 / MTok |"
+      },
+      {
+       "source": "docs_release",
+       "quote": "We’ve launched **Claude Haiku 5.5** (`claude-haiku-5-5`)"
+      }
+     ]
+    }
+   ],
+   "model_facts": [
+    {
+     "source": "docs_models",
+     "quote": "| [Default effort](https://platform.claude.com/docs/en/build-with-claude/effort) | `high` | `medium` | `high` | `medium` |"
+    },
+    {
+     "source": "cc_model_config",
+     "quote": "The model's default effort: Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to `medium`"
+    },
+    {
+     "source": "cc_model_config",
+     "quote": "**Pro, Max, Ultra, Team, Enterprise, and Anthropic API**: defaults to Opus 5.5"
+    },
+    {
+     "source": "cc_model_config",
+     "quote": "No Fable model is the account-type default on any plan or provider."
+    },
+    {
+     "source": "cc_model_config",
+     "quote": "| Anthropic API | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |"
+    },
+    {
+     "source": "docs_models",
+     "quote": "Comparative latency | Moderate | Moderate | Fast | Fastest |"
+    }
+   ],
+   "plans": [
+    {
+     "id": "free",
+     "name": "Free",
+     "price_usd_month": 0,
+     "claude_code": false,
+     "opus": false,
+     "fable": "none",
+     "limits_ko": "5시간·주간 제한(제한적)",
+     "evidence": [
+      {
+       "source": "pricing_plans",
+       "quote": "Claude Code | No | Yes | Yes | Yes"
+      },
+      {
+       "source": "pricing_plans",
+       "quote": "Opus | No | Yes | Yes | Yes"
+      }
+     ]
+    },
+    {
+     "id": "pro",
+     "name": "Pro",
+     "price_usd_month": 20,
+     "price_note": "연간 결제 시 월 $17",
+     "claude_code": true,
+     "opus": true,
+     "fable": "usage_credits",
+     "limits_ko": "기준(1x) · 5시간 세션 + 주간 한도",
+     "evidence": [
+      {
+       "source": "pricing_plans",
+       "quote": "Per month with annual subscription discount ($200 billed up front). $20 if billed monthly."
+      },
+      {
+       "source": "pricing_plans",
+       "quote": "Fable, paid with usage credits"
+      },
+      {
+       "source": "support_fable",
+       "quote": "Pro plans and standard seats on Team plans: Fable models aren’t included in your plan's usage limits."
+      }
+     ]
+    },
+    {
+     "id": "max",
+     "name": "Max",
+     "price_usd_month": 100,
+     "claude_code": true,
+     "opus": true,
+     "fable": "included_up_to_50pct_weekly",
+     "limits_ko": "Pro 의 5배(5시간·주간) · Fable 은 주간 한도의 최대 50%",
+     "api_credit_usd_month": 100,
+     "evidence": [
+      {
+       "source": "pricing_plans",
+       "quote": "5x Pro usage every 5 hours and every week*"
+      },
+      {
+       "source": "pricing_plans",
+       "quote": "Fable included, up to half your weekly limit"
+      },
+      {
+       "source": "support_fable",
+       "quote": "You can use up to 50% of your weekly usage limits on Fable models at no extra cost."
+      }
+     ]
+    },
+    {
+     "id": "ultra",
+     "name": "Ultra",
+     "price_usd_month": 200,
+     "claude_code": true,
+     "opus": true,
+     "fable": "included_up_to_50pct_weekly",
+     "limits_ko": "Pro 의 10배(주간) · 인증 계정은 5시간 한도 없음 · Fable 은 주간 한도의 최대 50%",
+     "api_credit_usd_month": 200,
+     "note_ko": "옛 'Max 20x' 플랜이 Ultra 로 이름이 바뀌었다.",
+     "evidence": [
+      {
+       "source": "pricing_plans",
+       "quote": "10x Pro usage every week*"
+      },
+      {
+       "source": "pricing_plans",
+       "quote": "‡No 5-hour limit for verified accounts."
+      },
+      {
+       "source": "support_ultra",
+       "quote": "The Max 20x plan is now called the Ultra plan."
+      }
+     ]
+    },
+    {
+     "id": "team_standard",
+     "name": "Team (Standard seat)",
+     "price_usd_month": 25,
+     "price_note": "연간 결제 시 좌석당 $20",
+     "claude_code": true,
+     "opus": true,
+     "fable": "usage_credits",
+     "limits_ko": "Pro 보다 많음",
+     "evidence": [
+      {
+       "source": "pricing_plans",
+       "quote": "Per seat / month if billed annually. $25 if billed monthly."
+      }
+     ]
+    },
+    {
+     "id": "team_premium",
+     "name": "Team (Premium seat)",
+     "price_usd_month": 125,
+     "price_note": "연간 결제 시 좌석당 $100",
+     "claude_code": true,
+     "opus": true,
+     "fable": "included_up_to_50pct_weekly",
+     "limits_ko": "Standard 좌석의 5배 · Fable 은 주간 한도의 최대 50%",
+     "evidence": [
+      {
+       "source": "pricing_plans",
+       "quote": "Per seat / month if billed annually. $125 if billed monthly."
+      },
+      {
+       "source": "pricing_plans",
+       "quote": "50% of weekly limits* on premium seats"
+      }
+     ]
+    },
+    {
+     "id": "enterprise",
+     "name": "Enterprise (usage-based)",
+     "price_usd_month": null,
+     "price_note": "좌석당 $20 + API 단가 사용료",
+     "claude_code": true,
+     "opus": true,
+     "fable": "api_rates",
+     "limits_ko": "사용량을 API 단가로 과금(관리자가 지출 한도 설정)",
+     "evidence": [
+      {
+       "source": "pricing_plans",
+       "quote": "US$20/seat/month + tax, billed annually, 20 seat minimum. Usage cost scales with model and task."
+      },
+      {
+       "source": "support_fable",
+       "quote": "Usage-based Enterprise plans: Access to Fable models is billed at standard API rates."
+      }
+     ]
+    },
+    {
+     "id": "api",
+     "name": "API (Claude Console, pay-as-you-go)",
+     "price_usd_month": null,
+     "claude_code": true,
+     "opus": true,
+     "fable": "api_rates",
+     "limits_ko": "토큰 단가 그대로 과금 · 비용 = 과제당 토큰 × 단가",
+     "evidence": [
+      {
+       "source": "cc_costs",
+       "quote": "Claude Code charges by API token consumption."
+      }
+     ]
+    }
+   ],
+   "plan_facts": [
+    {
+     "source": "pricing_plans",
+     "quote": "How fast you reach a limit depends on the model you use, how long your chats are, and how large your files are."
+    },
+    {
+     "source": "support_cc_plans",
+     "quote": "These limits are shared across Claude and Claude Code, meaning all activity in both tools counts against the same limits."
+    },
+    {
+     "source": "support_cc_plans",
+     "quote": "If you have an ANTHROPIC_API_KEY environment variable set on your system, Claude Code will use this API key for authentication instead of your Claude subscription"
+    },
+    {
+     "source": "support_fable",
+     "quote": "They draw from your plan's regular weekly usage limits and use them faster than other Claude models."
+    }
+   ],
+   "claude_code": {
+    "settings_files": [
+     {
+      "scope": "user",
+      "path": "~/.claude/settings.json",
+      "note_ko": "내 모든 프로젝트. /model·/effort 가 여기에 저장"
+     },
+     {
+      "scope": "project",
+      "path": ".claude/settings.json",
+      "note_ko": "저장소에 커밋하면 팀 공유"
+     },
+     {
+      "scope": "local",
+      "path": ".claude/settings.local.json",
+      "note_ko": "이 프로젝트의 내 개인 설정"
+     },
+     {
+      "scope": "managed",
+      "path": "/Library/Application Support/ClaudeCode/managed-settings.json (macOS) · /etc/claude-code/managed-settings.json (Linux)",
+      "note_ko": "조직 배포, 최우선"
+     }
+    ],
+    "precedence_ko": "managed > 명령줄(--settings) > project local > project > user. 단 ANTHROPIC_MODEL 환경변수는 모든 파일의 model 보다 우선.",
+    "keys": {
+     "model": "새 세션의 기본 모델(별칭 opus/sonnet/haiku/fable 또는 전체 ID)",
+     "modelSettings.<model-id>.effortLevel": "모델별 기본 effort(low/medium/high/xhigh). /effort 가 여기에 저장",
+     "effortLevel": "모델별 값이 없을 때의 기본 effort. 단, 사용자 설정(~/.claude/settings.json)에서는 Opus 5.5·Sonnet 5.5·Haiku 5.5·Fable 5.2 이후 모델에 무시됨",
+     "maxEffortLevel": "effort 상한",
+     "agents frontmatter model/effort": "서브에이전트 정의(~/.claude/agents/*.md, .claude/agents/*.md)의 model·effort"
+    },
+    "effort_resolution_ko": "CLAUDE_CODE_EFFORT_LEVEL 환경변수 > 세션에서 고른 값(/effort, /model) > --effort > 설정(modelSettings/effortLevel) > 모델 기본값(네 모델 모두 medium)",
+    "max_effort_note_ko": "max 는 설정 파일에 저장할 수 없다. 세션마다 /effort max 로 켠다(환경변수 CLAUDE_CODE_EFFORT_LEVEL=max 는 예외).",
+    "min_versions": {
+     "claude-opus-5-5": "2.1.280",
+     "claude-sonnet-5-5": "2.1.284",
+     "claude-haiku-5-5": "2.1.293",
+     "claude-fable-5-2": "2.1.321"
+    },
+    "evidence": [
+     {
+      "source": "cc_settings_ref",
+      "quote": "In your user settings file, `~/.claude/settings.json`, Claude Code ignores this key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models."
+     },
+     {
+      "source": "cc_settings_ref",
+      "quote": "Claude Code writes each entry under the model's canonical name, such as `claude-opus-5-5`"
+     },
+     {
+      "source": "cc_model_config",
+      "quote": "`max` isn't accepted as a level in either key"
+     },
+     {
+      "source": "cc_model_config",
+      "quote": "Sonnet 5.5 requires Claude Code v2.1.284 or later, and Opus 5.5 requires v2.1.280 or later."
+     },
+     {
+      "source": "cc_model_config",
+      "quote": "Use v2.1.293 or later with Haiku 5.5."
+     },
+     {
+      "source": "cc_model_config",
+      "quote": "Fable 5.2 requires Claude Code v2.1.321 or later"
+     },
+     {
+      "source": "cc_settings",
+      "quote": "`ANTHROPIC_MODEL` exported in your shell applies over the `model` key from any file"
+     },
+     {
+      "source": "cc_subagents",
+      "quote": "| `model` | No | [Model](#choose-a-model) to use: `sonnet`, `opus`, `haiku`, `fable`, a full model ID such as `claude-opus-5-5`, or `inherit`."
+     },
+     {
+      "source": "cc_subagents",
+      "quote": "| `effort` | No | Effort level when this subagent is active."
+     }
+    ],
+    "effort_guide": [
+     {
+      "level": "low",
+      "ko": "결과를 매번 검토하는 짧은 대화·초안·작은 수정",
+      "evidence": [
+       {
+        "source": "cc_model_config",
+        "quote": "| `low` | Quick exchanges where you review each result, such as brainstorming, a first sketch, or a small change like a rename |"
+       }
+      ]
+     },
+     {
+      "level": "medium",
+      "ko": "범위가 분명한 일상 개발(기능 구현). 네 모델의 Claude Code 기본값",
+      "evidence": [
+       {
+        "source": "cc_model_config",
+        "quote": "On Opus 5.5 and Sonnet 5.5, it fits day-to-day engineering work with a clear scope, such as implementing a new feature."
+       }
+      ]
+     },
+     {
+      "level": "high",
+      "ko": "검증이 중요하거나 예외 상황이 많은 일(기존 코드 버그 수정)",
+      "evidence": [
+       {
+        "source": "cc_model_config",
+        "quote": "| `high` | Work where verification matters or edge cases are likely, such as fixing a bug in an existing codebase."
+       }
+      ]
+     },
+     {
+      "level": "xhigh",
+      "ko": "더 깊은 추론, 토큰 더 씀. 30분 넘는 장시간 에이전트·코딩 작업",
+      "evidence": [
+       {
+        "source": "cc_model_config",
+        "quote": "| `xhigh` | Deeper reasoning at higher token spend."
+       },
+       {
+        "source": "docs_effort",
+        "quote": "Long-running agentic and coding tasks (over 30 minutes) with token budgets in the millions"
+       }
+      ]
+     },
+     {
+      "level": "max",
+      "ko": "사람 없이 끝까지 파고들 어려운 문제(보안 취약점 찾기). 수익 체감·과잉 사고 주의",
+      "evidence": [
+       {
+        "source": "cc_model_config",
+        "quote": "| `max` | Hard problems you want Claude to work through without you, such as finding security vulnerabilities. `max` may show diminishing returns and is prone to overthinking, so test before adopting it broadly |"
+       }
+      ]
+     }
+    ],
+    "rules_of_thumb": [
+     {
+      "ko": "틀린 이유가 '파일을 건너뛰었다·테스트를 안 돌렸다'면 effort 를 올리고, 맥락을 다 줬는데도 '모르고 틀렸다'면 더 큰 모델로.",
+      "evidence": [
+       {
+        "source": "cc_blog_choose",
+        "quote": "If Claude has all the pertinent context, clearly tried, and still got it wrong, that's a signal to pick a more capable model. If Claude got it wrong by skipping a file, not running the tests, or bailing on a refactor partway through, pick a higher effort level."
+       }
+      ]
+     },
+     {
+      "ko": "높은 effort 는 숨은 예외가 많은 일(보안·검증)에 값어치를 한다. 접근법 자체가 틀린 실패는 effort 로 안 고쳐진다.",
+      "evidence": [
+       {
+        "source": "cc_blog_effort",
+        "quote": "Overall, increasing effort tends to reduce failures due to missing edgecases (purple blocks), but does not fix when the model has the wrong approach (blue blocks)."
+       }
+      ]
+     },
+     {
+      "ko": "비교는 토큰 단가가 아니라 '끝낸 과제당 비용'으로.",
+      "evidence": [
+       {
+        "source": "docs_costintel",
+        "quote": "Compare models on cost per completed task, not per token, because you pay for completed tasks."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "aa_index",
+   "name": "Artificial Analysis Intelligence Index v5.0.2",
+   "operator": "Artificial Analysis (독립 평가 기관)",
+   "measures_ko": "지식 작업·코딩·과학·일반 4분야 9개 시험(각 25%)을 섞은 종합 점수. 같은 방식으로 모든 모델을 직접 돌린다.",
+   "measures_en": "Composite of 9 evals across knowledge work, coding, science and general (25% each), run by AA on every model.",
+   "metric": "index (0-100)",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "aa_method",
+     "quote": "Artificial Analysis Intelligence Index v5.0.2 incorporates 9 evaluations"
+    },
+    {
+     "source": "aa_method",
+     "quote": "Knowledge Work (25%), Coding (25%), Science (25%), and General (25%)"
+    }
+   ]
+  },
+  {
+   "id": "gdpval_aa",
+   "name": "GDPval-AA v2.1",
+   "operator": "Artificial Analysis",
+   "measures_ko": "44개 직업의 실제 업무 결과물(문서·표·슬라이드)을 만들게 하고, 두 모델 결과를 심사단이 비교해 Elo 점수를 매긴다.",
+   "measures_en": "Real work deliverables across 44 occupations, judged pairwise; reported as Elo.",
+   "metric": "Elo (±95% CI)",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "aa_method",
+     "quote": "Pairwise comparison (Elo) by judge panel, anchored to DeepSeek V4.1 Flash (max) at 1600, frozen & scaled"
+    },
+    {
+     "source": "post_opus55",
+     "quote": "GDPval-AA v2.1, a test of real-world work across 44 occupations"
+    }
+   ]
+  },
+  {
+   "id": "aa_briefcase",
+   "name": "AA-Briefcase v1.1",
+   "operator": "Artificial Analysis",
+   "measures_ko": "파일을 만들어 내는 긴 지식 작업(91개 과제). 과제 성공·분석 품질·표현 품질을 쌍대 비교해 Elo 로.",
+   "measures_en": "Long-horizon knowledge work with file outputs (91 tasks); combined pairwise Elo.",
+   "metric": "Elo (±95% CI)",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "aa_method",
+     "quote": "| AA-Briefcase v1.1 | 91 tasks across 4 scenarios | 1 | Agentic task completion with file outputs |"
+    }
+   ]
+  },
+  {
+   "id": "terminal_bench",
+   "name": "Terminal-Bench (4.0 / 4.1)",
+   "operator": "Terminal-Bench (커뮤니티 출제)",
+   "measures_ko": "터미널(명령줄)에서 여러 단계의 실무 과제를 끝까지 해내는지. 테스트가 통과해야 성공.",
+   "measures_en": "Multi-step professional tasks in a command-line environment, graded by test suites.",
+   "metric": "% tasks passed",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "post_opus55",
+     "quote": "Terminal-Bench 4.0 measures how well a model can complete complex, multi-step professional tasks within a command line interface."
+    }
+   ]
+  },
+  {
+   "id": "swe_bench_pro",
+   "name": "SWE-bench Pro (Anthropic subset)",
+   "operator": "Scale AI 출제 · Anthropic 측정",
+   "measures_ko": "실제 오픈소스 저장소의 긴 소프트웨어 과제를 고치는지. 여기 숫자는 Anthropic 이 고른 부분집합이라 공개 리더보드와 비교 불가.",
+   "measures_en": "Long-horizon software engineering tasks; Anthropic's subset is not comparable to the public leaderboard.",
+   "metric": "% tasks solved",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "A 482-problem subset selected for compatibility with Anthropic’s evaluation harness; scores are not comparable to the public leaderboard."
+    }
+   ]
+  },
+  {
+   "id": "frontiercode",
+   "name": "FrontierCode (v1.1 / 2.0)",
+   "operator": "Cognition",
+   "measures_ko": "모델이 낸 코드 변경을 오픈소스 관리자가 실제로 병합(merge)할 만한지. 과제 범위를 벗어난 수정은 감점.",
+   "measures_en": "Whether a model's code change would be merged by maintainers; out-of-scope edits are penalised.",
+   "metric": "% merge-worthy",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "post_fable52",
+     "quote": "FrontierCode measures whether a model’s code changes would be merged by the maintainers of open-source repositories."
+    }
+   ]
+  },
+  {
+   "id": "hle",
+   "name": "Humanity's Last Exam (HLE)",
+   "operator": "CAIS·Scale AI",
+   "measures_ko": "여러 분야 전문가가 낸 최고난도 학술 문제. '도구 사용(검색 등)'과 '도구 없이'는 다른 시험으로 본다.",
+   "measures_en": "Expert-written, frontier academic questions; with-tools and no-tools are separate settings.",
+   "metric": "% correct",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "Humanity’s Last Exam (HLE) is a test of expert-level academic knowledge and reasoning."
+    }
+   ]
+  },
+  {
+   "id": "osworld",
+   "name": "OSWorld 2.1",
+   "operator": "XLANG Lab",
+   "measures_ko": "실제 컴퓨터 화면을 조작해 긴 작업을 끝내는지(컴퓨터 사용). 전체 세트와 오프라인 부분집합은 섞지 않는다.",
+   "measures_en": "Operating a real computer to finish multi-step tasks; full set and offline subset are not mixed.",
+   "metric": "% tasks",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "OSWorld 2.1 measures how well agents can operate a real computer to finish long, multi-step tasks."
+    }
+   ]
+  },
+  {
+   "id": "chartography",
+   "name": "Chartography",
+   "operator": "Surge AI",
+   "measures_ko": "차트·그래프 그림을 읽고 정확히 해석하는지(시각 추론).",
+   "measures_en": "Reading and interpreting charts (visual reasoning).",
+   "metric": "% correct",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "**Chartography:** Surge AI, “Chartography,” 2026."
+    }
+   ]
+  },
+  {
+   "id": "defect_search",
+   "name": "Anthropic 내부 결함 탐색 벤치마크",
+   "operator": "Anthropic(내부)",
+   "measures_ko": "약 2,200만 토큰 분량의 파이썬 코드에 심어 둔 결함 130개를 찾아내는지(F1). 한 컨텍스트에 안 들어가는 큰 일.",
+   "measures_en": "Find 130 planted defects in a ~22M-token Python corpus (F1).",
+   "metric": "F1",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "a corpus of about 22 million tokens from 14 public Python package sources, in 201 parts, with 130 planted defects and deterministic grading"
+    }
+   ]
+  },
+  {
+   "id": "gpqa",
+   "name": "GPQA Diamond",
+   "operator": "NYU 등(학술)",
+   "measures_ko": "대학원 수준 과학 객관식 198문항. 검색으로 답을 찾기 어렵게 만든 문제.",
+   "measures_en": "198 graduate-level, Google-proof science questions.",
+   "metric": "% correct",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "The 198-question Diamond subset, model-graded against reference answers"
+    }
+   ]
+  },
+  {
+   "id": "deepresearch_bench_2",
+   "name": "DeepResearch Bench II",
+   "operator": "학술(Li et al.)",
+   "measures_ko": "웹을 찾아 조사 보고서를 쓰는 과제를 전문가 기준표로 채점.",
+   "measures_en": "Web research reports graded against expert-derived rubrics.",
+   "metric": "rubric %",
+   "higher_is_better": true,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Its 132 research tasks across 22 domains are graded against expert-derived binary rubrics."
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "id": "aa_index",
+   "benchmark": "aa_index",
+   "source": "aa_index",
+   "reported_by": "operator",
+   "cost_basis": "AA cost per task (USD, list prices with measured cache hit rates)",
+   "note_ko": "독립 기관이 같은 방법으로 네 모델 × 다섯 effort 를 모두 돌린 값. 한 그래프에 함께 그려도 되는 유일한 '20점 세트'.",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "aa_gdpval",
+   "benchmark": "gdpval_aa",
+   "source": "aa_gdpval",
+   "reported_by": "operator",
+   "cost_basis": null,
+   "snapshot": "2026-12-12",
+   "note_ko": "Elo 는 상대 점수라 새 모델이 들어오면 값이 움직인다. 같은 날 찍은 표끼리만 비교."
+  },
+  {
+   "id": "aa_briefcase",
+   "benchmark": "aa_briefcase",
+   "source": "aa_briefcase",
+   "reported_by": "operator",
+   "cost_basis": null,
+   "snapshot": "2026-12-12",
+   "note_ko": "Elo 는 상대 점수라 새 모델이 들어오면 값이 움직인다. 같은 날 찍은 표끼리만 비교."
+  },
+  {
+   "id": "tb41_board",
+   "benchmark": "terminal_bench",
+   "source": "tbench",
+   "reported_by": "operator",
+   "harness": "Claude Code (agent) · 66 tasks × 5 trials",
+   "cost_basis": "leaderboard total_cost_usd / n_trials (derived)",
+   "note_ko": "공식 리더보드에는 Claude 모델이 max effort 로만 올라 있다. 비용은 보드의 총비용을 시도 횟수로 나눈 계산값.",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "post_opus55:frontiercode_v1_1_main_set",
+   "benchmark": "frontiercode",
+   "source": "post_opus55",
+   "reported_by": "vendor",
+   "chart_title": "FrontierCode v1.1, main set",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_opus55:cursorbench_4_0",
+   "benchmark": null,
+   "source": "post_opus55",
+   "reported_by": "vendor",
+   "chart_title": "CursorBench 4.0",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_opus55:gdpval_aa_v2_1",
+   "benchmark": "gdpval_aa",
+   "source": "post_opus55",
+   "reported_by": "vendor",
+   "chart_title": "GDPval-AA v2.1",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_opus55:automationbench",
+   "benchmark": null,
+   "source": "post_opus55",
+   "reported_by": "vendor",
+   "chart_title": "AutomationBench",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_opus55:wandr",
+   "benchmark": null,
+   "source": "post_opus55",
+   "reported_by": "vendor",
+   "chart_title": "WANDR",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set",
+   "benchmark": "frontiercode",
+   "source": "post_sonnet55",
+   "reported_by": "vendor",
+   "chart_title": "FrontierCode v1.1, main set",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0",
+   "benchmark": null,
+   "source": "post_sonnet55",
+   "reported_by": "vendor",
+   "chart_title": "CursorBench 4.0",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1",
+   "benchmark": "aa_briefcase",
+   "source": "post_sonnet55",
+   "reported_by": "vendor",
+   "chart_title": "AA-Briefcase v1.1",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset",
+   "benchmark": "osworld",
+   "source": "post_haiku55",
+   "reported_by": "vendor",
+   "chart_title": "OSWorld 2.1 (offline subset)",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1",
+   "benchmark": "gdpval_aa",
+   "source": "post_haiku55",
+   "reported_by": "vendor",
+   "chart_title": "GDPval-AA v2.1",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools",
+   "benchmark": "hle",
+   "source": "post_haiku55",
+   "reported_by": "vendor",
+   "chart_title": "Humanity’s Last Exam (no tools)",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0",
+   "benchmark": "frontiercode",
+   "source": "post_fable52",
+   "reported_by": "vendor",
+   "chart_title": "FrontierCode 2.0",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score",
+   "benchmark": null,
+   "source": "post_fable52",
+   "reported_by": "vendor",
+   "chart_title": "WANDR (relaxed score)",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools",
+   "benchmark": null,
+   "source": "post_fable52",
+   "reported_by": "vendor",
+   "chart_title": "BenchCAD 2.1 (with tools)",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools",
+   "benchmark": "hle",
+   "source": "post_fable52",
+   "reported_by": "vendor",
+   "chart_title": "Humanity’s Last Exam (with tools)",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_fable52:chartography_no_tools",
+   "benchmark": "chartography",
+   "source": "post_fable52",
+   "reported_by": "vendor",
+   "chart_title": "Chartography (no tools)",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "post_fable52:cve_rediscovery",
+   "benchmark": null,
+   "source": "post_fable52",
+   "reported_by": "vendor",
+   "chart_title": "CVE Rediscovery",
+   "cost_basis": "vendor cost per task at list prices (launch-post chart)",
+   "note_ko": "Anthropic 발표문 그래프 값(자사 측정). 같은 그래프 안의 점끼리만 비교."
+  },
+  {
+   "id": "anth_tb40",
+   "benchmark": "terminal_bench",
+   "source": "post_haiku55",
+   "reported_by": "vendor",
+   "chart_title": "Terminal-Bench 4.0",
+   "cost_basis": "vendor cost per task at current list prices (Sonnet 5.5 with $0.10 cache reads)",
+   "note_ko": "Anthropic 이 같은 설정으로 잰 TB 4.0. 점수는 Opus·Sonnet·Haiku 발표문에서 모두 같다. 비용은 현재 단가 기준(Opus 는 Opus 발표문, Haiku·Sonnet 은 Haiku 발표문의 $0.10 캐시 단가 그래프). 공개 리더보드(4.1)와는 다른 시험."
+  },
+  {
+   "id": "docs_swepro_478",
+   "benchmark": "swe_bench_pro",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per task (customer-metered)",
+   "note_ko": "Anthropic 부분집합 478문제, 공개 보드와 비교 불가."
+  },
+  {
+   "id": "docs_swepro_478_solved",
+   "benchmark": "swe_bench_pro",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per SOLVED task",
+   "note_ko": "같은 478문제, 비용을 '해결한 과제당'으로 센 표."
+  },
+  {
+   "id": "docs_swepro_463_solved",
+   "benchmark": "swe_bench_pro",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per SOLVED task",
+   "note_ko": "네트워크 없이도 정답이 통과하는 463문제만 센 값(478문제 표와 섞지 않음)."
+  },
+  {
+   "id": "docs_sonnet_medium_delta",
+   "benchmark": "swe_bench_pro",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": null,
+   "note_ko": "Sonnet 5.5 를 medium 으로 낮췄을 때의 차이(상대값)."
+  },
+  {
+   "id": "docs_escalation",
+   "benchmark": "swe_bench_pro",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per task incl. failed cheap attempts",
+   "note_ko": "Opus 5.5: 낮은 effort 로 먼저 돌리고 실패한 것만 high 로 다시 돌리는 정책."
+  },
+  {
+   "id": "docs_internal_coding",
+   "benchmark": null,
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per attempt",
+   "note_ko": "Anthropic 내부 저장소 과제 370개(저장소 자체 테스트로 채점)."
+  },
+  {
+   "id": "docs_defect_search",
+   "benchmark": "defect_search",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per run (whole corpus)",
+   "note_ko": "네 모델이 모두 들어간 Anthropic 내부 측정(같은 조건, 10회 평균). 한 그래프에 그려도 됨."
+  },
+  {
+   "id": "docs_gpqa",
+   "benchmark": "gpqa",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "relative",
+   "note_ko": "각 모델 기본 effort(API), 거절은 오답 처리."
+  },
+  {
+   "id": "docs_drb2",
+   "benchmark": "deepresearch_bench_2",
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per task",
+   "note_ko": "조사 보고서 과제. Fable 5.2 effort 별 값 + 모델 간 상대 비교 문장."
+  },
+  {
+   "id": "docs_cma_tasks",
+   "benchmark": null,
+   "source": "docs_costintel",
+   "reported_by": "vendor",
+   "cost_basis": "USD per passed attempt",
+   "note_ko": "Managed Agents 스크립트 과제 79개."
+  },
+  {
+   "id": "posts_headline",
+   "benchmark": null,
+   "source": null,
+   "reported_by": "vendor",
+   "cost_basis": null,
+   "note_ko": "각 발표문 표의 대표값(대개 최고 effort). 발표 시점·세트가 달라 표로만 보고 그래프로 섞지 않는다."
+  }
+ ],
+ "measurements": [
+  {
+   "id": "aa_index:sonnet-5-5:medium",
+   "condition": "aa_index",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 30.9,
+   "unit": "index",
+   "cost_usd_per_task": 0.781,
+   "time_min_per_task": 3.7,
+   "output_tokens_per_sec": 137.9
+  },
+  {
+   "id": "aa_index:fable-5-2:medium",
+   "condition": "aa_index",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 56.3,
+   "unit": "index",
+   "cost_usd_per_task": 3.803,
+   "time_min_per_task": 6.7,
+   "output_tokens_per_sec": 107.3
+  },
+  {
+   "id": "aa_index:haiku-5-5:high",
+   "condition": "aa_index",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 30.0,
+   "unit": "index",
+   "cost_usd_per_task": 0.661,
+   "time_min_per_task": 6.5,
+   "output_tokens_per_sec": 226.1
+  },
+  {
+   "id": "aa_index:sonnet-5-5:high",
+   "condition": "aa_index",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 41.5,
+   "unit": "index",
+   "cost_usd_per_task": 1.636,
+   "time_min_per_task": 7.0,
+   "output_tokens_per_sec": 139.7
+  },
+  {
+   "id": "aa_index:opus-5-5:max",
+   "condition": "aa_index",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 59.1,
+   "unit": "index",
+   "cost_usd_per_task": 10.036,
+   "time_min_per_task": 24.8,
+   "output_tokens_per_sec": null
+  },
+  {
+   "id": "aa_index:haiku-5-5:xhigh",
+   "condition": "aa_index",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 34.6,
+   "unit": "index",
+   "cost_usd_per_task": 1.092,
+   "time_min_per_task": 9.7,
+   "output_tokens_per_sec": 233.2
+  },
+  {
+   "id": "aa_index:haiku-5-5:low",
+   "condition": "aa_index",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 18.6,
+   "unit": "index",
+   "cost_usd_per_task": 0.125,
+   "time_min_per_task": 2.2,
+   "output_tokens_per_sec": 215.4
+  },
+  {
+   "id": "aa_index:opus-5-5:low",
+   "condition": "aa_index",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 34.8,
+   "unit": "index",
+   "cost_usd_per_task": 0.976,
+   "time_min_per_task": 3.0,
+   "output_tokens_per_sec": 107.4
+  },
+  {
+   "id": "aa_index:fable-5-2:max",
+   "condition": "aa_index",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 64.8,
+   "unit": "index",
+   "cost_usd_per_task": 26.539,
+   "time_min_per_task": 42.1,
+   "output_tokens_per_sec": 108.3
+  },
+  {
+   "id": "aa_index:fable-5-2:xhigh",
+   "condition": "aa_index",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 62.2,
+   "unit": "index",
+   "cost_usd_per_task": 14.829,
+   "time_min_per_task": 24.9,
+   "output_tokens_per_sec": 108.2
+  },
+  {
+   "id": "aa_index:haiku-5-5:max",
+   "condition": "aa_index",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 36.5,
+   "unit": "index",
+   "cost_usd_per_task": 1.865,
+   "time_min_per_task": 14.6,
+   "output_tokens_per_sec": 257.1
+  },
+  {
+   "id": "aa_index:sonnet-5-5:xhigh",
+   "condition": "aa_index",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 49.9,
+   "unit": "index",
+   "cost_usd_per_task": 4.092,
+   "time_min_per_task": 14.5,
+   "output_tokens_per_sec": 140.4
+  },
+  {
+   "id": "aa_index:haiku-5-5:medium",
+   "condition": "aa_index",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 24.6,
+   "unit": "index",
+   "cost_usd_per_task": 0.344,
+   "time_min_per_task": 4.1,
+   "output_tokens_per_sec": 214.7
+  },
+  {
+   "id": "aa_index:sonnet-5-5:max",
+   "condition": "aa_index",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 54.7,
+   "unit": "index",
+   "cost_usd_per_task": 10.021,
+   "time_min_per_task": 32.5,
+   "output_tokens_per_sec": 146.5
+  },
+  {
+   "id": "aa_index:sonnet-5-5:low",
+   "condition": "aa_index",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 25.6,
+   "unit": "index",
+   "cost_usd_per_task": 0.511,
+   "time_min_per_task": 2.5,
+   "output_tokens_per_sec": 137.0
+  },
+  {
+   "id": "aa_index:fable-5-2:low",
+   "condition": "aa_index",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 53.9,
+   "unit": "index",
+   "cost_usd_per_task": 3.097,
+   "time_min_per_task": 5.6,
+   "output_tokens_per_sec": 107.0
+  },
+  {
+   "id": "aa_index:opus-5-5:xhigh",
+   "condition": "aa_index",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 57.5,
+   "unit": "index",
+   "cost_usd_per_task": 6.047,
+   "time_min_per_task": 15.4,
+   "output_tokens_per_sec": 111.9
+  },
+  {
+   "id": "aa_index:opus-5-5:medium",
+   "condition": "aa_index",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 48.3,
+   "unit": "index",
+   "cost_usd_per_task": 2.451,
+   "time_min_per_task": 6.8,
+   "output_tokens_per_sec": 106.8
+  },
+  {
+   "id": "aa_index:opus-5-5:high",
+   "condition": "aa_index",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 51.8,
+   "unit": "index",
+   "cost_usd_per_task": 3.465,
+   "time_min_per_task": 9.2,
+   "output_tokens_per_sec": 109.2
+  },
+  {
+   "id": "aa_index:fable-5-2:high",
+   "condition": "aa_index",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 61.9,
+   "unit": "index",
+   "cost_usd_per_task": 9.078,
+   "time_min_per_task": 15.3,
+   "output_tokens_per_sec": 106.5
+  },
+  {
+   "id": "aa_gdpval:opus-5-5:max",
+   "condition": "aa_gdpval",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 1866,
+   "unit": "elo",
+   "ci95_minus": 26,
+   "ci95_plus": 26,
+   "rank": 1,
+   "variant": "Claude Opus 5.5 (Max, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:opus-5-5:xhigh",
+   "condition": "aa_gdpval",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 1839,
+   "unit": "elo",
+   "ci95_minus": 21,
+   "ci95_plus": 21,
+   "rank": 4,
+   "variant": "Claude Opus 5.5 (Xhigh, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:sonnet-5-5:max",
+   "condition": "aa_gdpval",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 1838,
+   "unit": "elo",
+   "ci95_minus": 23,
+   "ci95_plus": 23,
+   "rank": 5,
+   "variant": "Claude Sonnet 5.5 (Max, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:fable-5-2:max",
+   "condition": "aa_gdpval",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 1833,
+   "unit": "elo",
+   "ci95_minus": 26,
+   "ci95_plus": 26,
+   "rank": 6,
+   "variant": "Claude Fable 5.2 (Max, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:fable-5-2:xhigh",
+   "condition": "aa_gdpval",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 1754,
+   "unit": "elo",
+   "ci95_minus": 24,
+   "ci95_plus": 24,
+   "rank": 10,
+   "variant": "Claude Fable 5.2 (Xhigh, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:sonnet-5-5:xhigh",
+   "condition": "aa_gdpval",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 1745,
+   "unit": "elo",
+   "ci95_minus": 22,
+   "ci95_plus": 22,
+   "rank": 12,
+   "variant": "Claude Sonnet 5.5 (Xhigh, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:fable-5-2:high",
+   "condition": "aa_gdpval",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 1719,
+   "unit": "elo",
+   "ci95_minus": 21,
+   "ci95_plus": 21,
+   "rank": 18,
+   "variant": "Claude Fable 5.2 (High, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:opus-5-5:high",
+   "condition": "aa_gdpval",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 1710,
+   "unit": "elo",
+   "ci95_minus": 20,
+   "ci95_plus": 20,
+   "rank": 19,
+   "variant": "Claude Opus 5.5 (High, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:haiku-5-5:max",
+   "condition": "aa_gdpval",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 1629,
+   "unit": "elo",
+   "ci95_minus": 21,
+   "ci95_plus": 21,
+   "rank": 35,
+   "variant": "Claude Haiku 5.5 (Max)"
+  },
+  {
+   "id": "aa_gdpval:fable-5-2:medium",
+   "condition": "aa_gdpval",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 1595,
+   "unit": "elo",
+   "ci95_minus": 19,
+   "ci95_plus": 19,
+   "rank": 46,
+   "variant": "Claude Fable 5.2 (Medium, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:opus-5-5:medium",
+   "condition": "aa_gdpval",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 1592,
+   "unit": "elo",
+   "ci95_minus": 19,
+   "ci95_plus": 19,
+   "rank": 48,
+   "variant": "Claude Opus 5.5 (Medium, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:sonnet-5-5:high",
+   "condition": "aa_gdpval",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 1552,
+   "unit": "elo",
+   "ci95_minus": 20,
+   "ci95_plus": 20,
+   "rank": 58,
+   "variant": "Claude Sonnet 5.5 (High, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:fable-5-2:low",
+   "condition": "aa_gdpval",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 1548,
+   "unit": "elo",
+   "ci95_minus": 18,
+   "ci95_plus": 18,
+   "rank": 60,
+   "variant": "Claude Fable 5.2 (Low, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:haiku-5-5:xhigh",
+   "condition": "aa_gdpval",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 1523,
+   "unit": "elo",
+   "ci95_minus": 21,
+   "ci95_plus": 21,
+   "rank": 63,
+   "variant": "Claude Haiku 5.5 (Xhigh)"
+  },
+  {
+   "id": "aa_gdpval:haiku-5-5:high",
+   "condition": "aa_gdpval",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 1427,
+   "unit": "elo",
+   "ci95_minus": 18,
+   "ci95_plus": 18,
+   "rank": 89,
+   "variant": "Claude Haiku 5.5 (High)"
+  },
+  {
+   "id": "aa_gdpval:sonnet-5-5:medium",
+   "condition": "aa_gdpval",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 1329,
+   "unit": "elo",
+   "ci95_minus": 20,
+   "ci95_plus": 20,
+   "rank": 119,
+   "variant": "Claude Sonnet 5.5 (Medium, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:haiku-5-5:medium",
+   "condition": "aa_gdpval",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 1286,
+   "unit": "elo",
+   "ci95_minus": 19,
+   "ci95_plus": 19,
+   "rank": 129,
+   "variant": "Claude Haiku 5.5 (Medium)"
+  },
+  {
+   "id": "aa_gdpval:opus-5-5:low",
+   "condition": "aa_gdpval",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 1242,
+   "unit": "elo",
+   "ci95_minus": 20,
+   "ci95_plus": 20,
+   "rank": 140,
+   "variant": "Claude Opus 5.5 (Low, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:sonnet-5-5:low",
+   "condition": "aa_gdpval",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 1185,
+   "unit": "elo",
+   "ci95_minus": 21,
+   "ci95_plus": 21,
+   "rank": 149,
+   "variant": "Claude Sonnet 5.5 (Low, Default Fallback)"
+  },
+  {
+   "id": "aa_gdpval:haiku-5-5:low",
+   "condition": "aa_gdpval",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 1133,
+   "unit": "elo",
+   "ci95_minus": 21,
+   "ci95_plus": 21,
+   "rank": 160,
+   "variant": "Claude Haiku 5.5 (Low)"
+  },
+  {
+   "id": "aa_briefcase:sonnet-5-5:max",
+   "condition": "aa_briefcase",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 1805,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 9,
+   "rank": 1,
+   "variant": "Claude Sonnet 5.5 (Max, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:opus-5-5:max",
+   "condition": "aa_briefcase",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 1791,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 10,
+   "rank": 2,
+   "variant": "Claude Opus 5.5 (Max, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:fable-5-2:max",
+   "condition": "aa_briefcase",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 1776,
+   "unit": "elo",
+   "ci95_minus": 10,
+   "ci95_plus": 10,
+   "rank": 3,
+   "variant": "Claude Fable 5.2 (Max, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:opus-5-5:xhigh",
+   "condition": "aa_briefcase",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 1753,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 10,
+   "rank": 4,
+   "variant": "Claude Opus 5.5 (Xhigh, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:fable-5-2:xhigh",
+   "condition": "aa_briefcase",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 1733,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 10,
+   "rank": 7,
+   "variant": "Claude Fable 5.2 (Xhigh, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:sonnet-5-5:xhigh",
+   "condition": "aa_briefcase",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 1731,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 10,
+   "rank": 8,
+   "variant": "Claude Sonnet 5.5 (Xhigh, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:opus-5-5:high",
+   "condition": "aa_briefcase",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 1677,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 8,
+   "rank": 13,
+   "variant": "Claude Opus 5.5 (High, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:fable-5-2:high",
+   "condition": "aa_briefcase",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 1672,
+   "unit": "elo",
+   "ci95_minus": 10,
+   "ci95_plus": 10,
+   "rank": 14,
+   "variant": "Claude Fable 5.2 (High, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:sonnet-5-5:high",
+   "condition": "aa_briefcase",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 1630,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 9,
+   "rank": 24,
+   "variant": "Claude Sonnet 5.5 (High, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:fable-5-2:medium",
+   "condition": "aa_briefcase",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 1620,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 10,
+   "rank": 31,
+   "variant": "Claude Fable 5.2 (Medium, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:opus-5-5:medium",
+   "condition": "aa_briefcase",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 1612,
+   "unit": "elo",
+   "ci95_minus": 7,
+   "ci95_plus": 9,
+   "rank": 32,
+   "variant": "Claude Opus 5.5 (Medium, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:haiku-5-5:max",
+   "condition": "aa_briefcase",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 1568,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 10,
+   "rank": 47,
+   "variant": "Claude Haiku 5.5 (Max)"
+  },
+  {
+   "id": "aa_briefcase:fable-5-2:low",
+   "condition": "aa_briefcase",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 1562,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 10,
+   "rank": 53,
+   "variant": "Claude Fable 5.2 (Low, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:haiku-5-5:xhigh",
+   "condition": "aa_briefcase",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 1518,
+   "unit": "elo",
+   "ci95_minus": 9,
+   "ci95_plus": 9,
+   "rank": 66,
+   "variant": "Claude Haiku 5.5 (Xhigh)"
+  },
+  {
+   "id": "aa_briefcase:haiku-5-5:high",
+   "condition": "aa_briefcase",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 1436,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 9,
+   "rank": 102,
+   "variant": "Claude Haiku 5.5 (High)"
+  },
+  {
+   "id": "aa_briefcase:sonnet-5-5:medium",
+   "condition": "aa_briefcase",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 1434,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 9,
+   "rank": 104,
+   "variant": "Claude Sonnet 5.5 (Medium, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:haiku-5-5:medium",
+   "condition": "aa_briefcase",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 1361,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 9,
+   "rank": 120,
+   "variant": "Claude Haiku 5.5 (Medium)"
+  },
+  {
+   "id": "aa_briefcase:opus-5-5:low",
+   "condition": "aa_briefcase",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 1276,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 8,
+   "rank": 142,
+   "variant": "Claude Opus 5.5 (Low, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:sonnet-5-5:low",
+   "condition": "aa_briefcase",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 1267,
+   "unit": "elo",
+   "ci95_minus": 8,
+   "ci95_plus": 9,
+   "rank": 145,
+   "variant": "Claude Sonnet 5.5 (Low, Default Fallback)"
+  },
+  {
+   "id": "aa_briefcase:haiku-5-5:low",
+   "condition": "aa_briefcase",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 1110,
+   "unit": "elo",
+   "ci95_minus": 10,
+   "ci95_plus": 10,
+   "rank": 182,
+   "variant": "Claude Haiku 5.5 (Low)"
+  },
+  {
+   "id": "tb41_board:opus-5-5:max",
+   "condition": "tb41_board",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 65.76,
+   "unit": "%",
+   "ci95_half_width": 3.11,
+   "n_trials": 330,
+   "total_cost_usd": 4718.65,
+   "cost_usd_per_trial": 14.3,
+   "agent": "Claude Code"
+  },
+  {
+   "id": "tb41_board:fable-5-2:max",
+   "condition": "tb41_board",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 65.76,
+   "unit": "%",
+   "ci95_half_width": 2.85,
+   "n_trials": 330,
+   "total_cost_usd": 16492.76,
+   "cost_usd_per_trial": 49.98,
+   "agent": "Claude Code"
+  },
+  {
+   "id": "tb41_board:sonnet-5-5:max",
+   "condition": "tb41_board",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 63.94,
+   "unit": "%",
+   "ci95_half_width": 3.0,
+   "n_trials": 330,
+   "total_cost_usd": 7333.64,
+   "cost_usd_per_trial": 22.22,
+   "agent": "Claude Code"
+  },
+  {
+   "id": "tb41_board:haiku-5-5:max",
+   "condition": "tb41_board",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 40.0,
+   "unit": "%",
+   "ci95_half_width": 3.61,
+   "n_trials": 330,
+   "total_cost_usd": 952.47,
+   "cost_usd_per_trial": 2.89,
+   "agent": "Claude Code"
+  },
+  {
+   "id": "post_opus55:frontiercode_v1_1_main_set:opus-5-5:low",
+   "condition": "post_opus55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 47.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.4
+  },
+  {
+   "id": "post_opus55:frontiercode_v1_1_main_set:opus-5-5:medium",
+   "condition": "post_opus55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 54.6,
+   "unit": "%",
+   "cost_usd_per_task": 0.8
+  },
+  {
+   "id": "post_opus55:frontiercode_v1_1_main_set:opus-5-5:high",
+   "condition": "post_opus55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 54.0,
+   "unit": "%",
+   "cost_usd_per_task": 1.09
+  },
+  {
+   "id": "post_opus55:frontiercode_v1_1_main_set:opus-5-5:xhigh",
+   "condition": "post_opus55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 51.4,
+   "unit": "%",
+   "cost_usd_per_task": 2.25
+  },
+  {
+   "id": "post_opus55:frontiercode_v1_1_main_set:opus-5-5:max",
+   "condition": "post_opus55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 54.4,
+   "unit": "%",
+   "cost_usd_per_task": 6.19
+  },
+  {
+   "id": "post_opus55:cursorbench_4_0:opus-5-5:low",
+   "condition": "post_opus55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 43.7,
+   "unit": "%",
+   "cost_usd_per_task": 1.18
+  },
+  {
+   "id": "post_opus55:cursorbench_4_0:opus-5-5:medium",
+   "condition": "post_opus55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 52.5,
+   "unit": "%",
+   "cost_usd_per_task": 2.9
+  },
+  {
+   "id": "post_opus55:cursorbench_4_0:opus-5-5:high",
+   "condition": "post_opus55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 56.0,
+   "unit": "%",
+   "cost_usd_per_task": 3.97
+  },
+  {
+   "id": "post_opus55:cursorbench_4_0:opus-5-5:xhigh",
+   "condition": "post_opus55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 56.0,
+   "unit": "%",
+   "cost_usd_per_task": 6.99
+  },
+  {
+   "id": "post_opus55:cursorbench_4_0:opus-5-5:max",
+   "condition": "post_opus55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 57.8,
+   "unit": "%",
+   "cost_usd_per_task": 13.43
+  },
+  {
+   "id": "post_opus55:gdpval_aa_v2_1:opus-5-5:low",
+   "condition": "post_opus55:gdpval_aa_v2_1",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 1224.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.21
+  },
+  {
+   "id": "post_opus55:gdpval_aa_v2_1:opus-5-5:medium",
+   "condition": "post_opus55:gdpval_aa_v2_1",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 1576.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.86
+  },
+  {
+   "id": "post_opus55:gdpval_aa_v2_1:opus-5-5:high",
+   "condition": "post_opus55:gdpval_aa_v2_1",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 1692.0,
+   "unit": "points",
+   "cost_usd_per_task": 1.54
+  },
+  {
+   "id": "post_opus55:gdpval_aa_v2_1:opus-5-5:xhigh",
+   "condition": "post_opus55:gdpval_aa_v2_1",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 1820.0,
+   "unit": "points",
+   "cost_usd_per_task": 4.21
+  },
+  {
+   "id": "post_opus55:gdpval_aa_v2_1:opus-5-5:max",
+   "condition": "post_opus55:gdpval_aa_v2_1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 1846.0,
+   "unit": "points",
+   "cost_usd_per_task": 8.92
+  },
+  {
+   "id": "post_opus55:automationbench:opus-5-5:low",
+   "condition": "post_opus55:automationbench",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 23.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.5
+  },
+  {
+   "id": "post_opus55:automationbench:opus-5-5:medium",
+   "condition": "post_opus55:automationbench",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 28.6,
+   "unit": "%",
+   "cost_usd_per_task": 0.64
+  },
+  {
+   "id": "post_opus55:automationbench:opus-5-5:high",
+   "condition": "post_opus55:automationbench",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 32.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.7
+  },
+  {
+   "id": "post_opus55:automationbench:opus-5-5:xhigh",
+   "condition": "post_opus55:automationbench",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 34.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.86
+  },
+  {
+   "id": "post_opus55:automationbench:opus-5-5:max",
+   "condition": "post_opus55:automationbench",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 40.0,
+   "unit": "%",
+   "cost_usd_per_task": 1.37
+  },
+  {
+   "id": "post_opus55:wandr:opus-5-5:low",
+   "condition": "post_opus55:wandr",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 31.2,
+   "unit": "%",
+   "cost_usd_per_task": 1.2
+  },
+  {
+   "id": "post_opus55:wandr:opus-5-5:medium",
+   "condition": "post_opus55:wandr",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 62.8,
+   "unit": "%",
+   "cost_usd_per_task": 11.2
+  },
+  {
+   "id": "post_opus55:wandr:opus-5-5:high",
+   "condition": "post_opus55:wandr",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 67.3,
+   "unit": "%",
+   "cost_usd_per_task": 16.88
+  },
+  {
+   "id": "post_opus55:wandr:opus-5-5:xhigh",
+   "condition": "post_opus55:wandr",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 71.3,
+   "unit": "%",
+   "cost_usd_per_task": 29.06
+  },
+  {
+   "id": "post_opus55:wandr:opus-5-5:max",
+   "condition": "post_opus55:wandr",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 72.3,
+   "unit": "%",
+   "cost_usd_per_task": 37.92
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:sonnet-5-5:low",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 29.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.19
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:sonnet-5-5:medium",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 36.5,
+   "unit": "%",
+   "cost_usd_per_task": 0.24
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:sonnet-5-5:high",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 49.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.42
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:sonnet-5-5:xhigh",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 52.1,
+   "unit": "%",
+   "cost_usd_per_task": 1.59
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:sonnet-5-5:max",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 46.2,
+   "unit": "%",
+   "cost_usd_per_task": 20.78
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:opus-5-5:low",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 47.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.4
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:opus-5-5:medium",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 54.6,
+   "unit": "%",
+   "cost_usd_per_task": 0.8
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:opus-5-5:high",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 54.0,
+   "unit": "%",
+   "cost_usd_per_task": 1.09
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:opus-5-5:xhigh",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 51.4,
+   "unit": "%",
+   "cost_usd_per_task": 2.25
+  },
+  {
+   "id": "post_sonnet55:frontiercode_v1_1_main_set:opus-5-5:max",
+   "condition": "post_sonnet55:frontiercode_v1_1_main_set",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 54.4,
+   "unit": "%",
+   "cost_usd_per_task": 6.19
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:sonnet-5-5:low",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 35.8,
+   "unit": "%",
+   "cost_usd_per_task": 0.5
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:sonnet-5-5:medium",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 39.2,
+   "unit": "%",
+   "cost_usd_per_task": 0.7
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:sonnet-5-5:high",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 47.8,
+   "unit": "%",
+   "cost_usd_per_task": 1.67
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:sonnet-5-5:xhigh",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 53.1,
+   "unit": "%",
+   "cost_usd_per_task": 3.88
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:sonnet-5-5:max",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 55.5,
+   "unit": "%",
+   "cost_usd_per_task": 9.67
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:opus-5-5:low",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 43.7,
+   "unit": "%",
+   "cost_usd_per_task": 1.17
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:opus-5-5:medium",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 52.5,
+   "unit": "%",
+   "cost_usd_per_task": 2.91
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:opus-5-5:high",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 56.0,
+   "unit": "%",
+   "cost_usd_per_task": 3.97
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:opus-5-5:xhigh",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 56.0,
+   "unit": "%",
+   "cost_usd_per_task": 6.98
+  },
+  {
+   "id": "post_sonnet55:cursorbench_4_0:opus-5-5:max",
+   "condition": "post_sonnet55:cursorbench_4_0",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 57.8,
+   "unit": "%",
+   "cost_usd_per_task": 13.43
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:sonnet-5-5:low",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 1264.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.87
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:sonnet-5-5:medium",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 1461.0,
+   "unit": "points",
+   "cost_usd_per_task": 1.64
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:sonnet-5-5:high",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 1634.0,
+   "unit": "points",
+   "cost_usd_per_task": 3.95
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:sonnet-5-5:xhigh",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 1746.0,
+   "unit": "points",
+   "cost_usd_per_task": 9.63
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:sonnet-5-5:max",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 1811.0,
+   "unit": "points",
+   "cost_usd_per_task": 29.19
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:opus-5-5:low",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 1285.0,
+   "unit": "points",
+   "cost_usd_per_task": 1.15
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:opus-5-5:medium",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 1642.0,
+   "unit": "points",
+   "cost_usd_per_task": 4.4
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:opus-5-5:high",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 1705.0,
+   "unit": "points",
+   "cost_usd_per_task": 6.27
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:opus-5-5:xhigh",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 1780.0,
+   "unit": "points",
+   "cost_usd_per_task": 12.27
+  },
+  {
+   "id": "post_sonnet55:aa_briefcase_v1_1:opus-5-5:max",
+   "condition": "post_sonnet55:aa_briefcase_v1_1",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 1822.0,
+   "unit": "points",
+   "cost_usd_per_task": 21.05
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:low",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 42.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.07
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:medium",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 53.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.13
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:high",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 61.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.18
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:xhigh",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 67.6,
+   "unit": "%",
+   "cost_usd_per_task": 0.28
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:max",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 72.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.61
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:low",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 57.9,
+   "unit": "%",
+   "cost_usd_per_task": 0.68
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:medium",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 66.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.93
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:high",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 73.2,
+   "unit": "%",
+   "cost_usd_per_task": 1.38
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:xhigh",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 81.1,
+   "unit": "%",
+   "cost_usd_per_task": 2.22
+  },
+  {
+   "id": "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:max",
+   "condition": "post_haiku55:osworld_2_1_offline_subset",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 83.9,
+   "unit": "%",
+   "cost_usd_per_task": 5.73
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:haiku-5-5:low",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 1125.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.01
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:haiku-5-5:medium",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 1277.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:haiku-5-5:high",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 1420.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.09
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:haiku-5-5:xhigh",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 1513.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.27
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:haiku-5-5:max",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 1620.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.87
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:sonnet-5-5:low",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 1179.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.22
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:sonnet-5-5:medium",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 1324.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.27
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:sonnet-5-5:high",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 1551.0,
+   "unit": "points",
+   "cost_usd_per_task": 0.62
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:sonnet-5-5:xhigh",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 1731.0,
+   "unit": "points",
+   "cost_usd_per_task": 1.88
+  },
+  {
+   "id": "post_haiku55:gdpval_aa_v2_1:sonnet-5-5:max",
+   "condition": "post_haiku55:gdpval_aa_v2_1",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 1840.0,
+   "unit": "points",
+   "cost_usd_per_task": 6.78
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:haiku-5-5:low",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 30.9,
+   "unit": "%",
+   "cost_usd_per_task": 0.003
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:haiku-5-5:medium",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 35.5,
+   "unit": "%",
+   "cost_usd_per_task": 0.007
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:haiku-5-5:high",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 39.7,
+   "unit": "%",
+   "cost_usd_per_task": 0.02
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:haiku-5-5:xhigh",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 44.1,
+   "unit": "%",
+   "cost_usd_per_task": 0.06
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:haiku-5-5:max",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 45.9,
+   "unit": "%",
+   "cost_usd_per_task": 0.21
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:sonnet-5-5:low",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 41.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:sonnet-5-5:medium",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 43.2,
+   "unit": "%",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:sonnet-5-5:high",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 47.9,
+   "unit": "%",
+   "cost_usd_per_task": 0.08
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:sonnet-5-5:xhigh",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 53.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.2
+  },
+  {
+   "id": "post_haiku55:humanity_s_last_exam_no_tools:sonnet-5-5:max",
+   "condition": "post_haiku55:humanity_s_last_exam_no_tools",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 56.9,
+   "unit": "%",
+   "cost_usd_per_task": 0.89
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:fable-5-2:low",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 34.2,
+   "unit": "%",
+   "cost_usd_per_task": 2.1
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:fable-5-2:medium",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 37.6,
+   "unit": "%",
+   "cost_usd_per_task": 2.48
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:fable-5-2:high",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 45.3,
+   "unit": "%",
+   "cost_usd_per_task": 6.72
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:fable-5-2:xhigh",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 49.1,
+   "unit": "%",
+   "cost_usd_per_task": 14.19
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:fable-5-2:max",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 45.6,
+   "unit": "%",
+   "cost_usd_per_task": 44.7
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:opus-5-5:low",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 14.7,
+   "unit": "%",
+   "cost_usd_per_task": 0.75
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:opus-5-5:medium",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 30.1,
+   "unit": "%",
+   "cost_usd_per_task": 1.7
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:opus-5-5:high",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 34.5,
+   "unit": "%",
+   "cost_usd_per_task": 2.42
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:opus-5-5:xhigh",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 43.4,
+   "unit": "%",
+   "cost_usd_per_task": 5.18
+  },
+  {
+   "id": "post_fable52:frontiercode_2_0:opus-5-5:max",
+   "condition": "post_fable52:frontiercode_2_0",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 45.5,
+   "unit": "%",
+   "cost_usd_per_task": 12.82
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:fable-5-2:low",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 71.4,
+   "unit": "%",
+   "cost_usd_per_task": 12.66
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:fable-5-2:medium",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 73.6,
+   "unit": "%",
+   "cost_usd_per_task": 15.71
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:fable-5-2:high",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 79.3,
+   "unit": "%",
+   "cost_usd_per_task": 29.2
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:fable-5-2:xhigh",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 80.6,
+   "unit": "%",
+   "cost_usd_per_task": 39.84
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:fable-5-2:max",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 82.1,
+   "unit": "%",
+   "cost_usd_per_task": 53.11
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:opus-5-5:low",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 31.2,
+   "unit": "%",
+   "cost_usd_per_task": 1.25
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:opus-5-5:medium",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 62.8,
+   "unit": "%",
+   "cost_usd_per_task": 11.4
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:opus-5-5:high",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 67.3,
+   "unit": "%",
+   "cost_usd_per_task": 17.31
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:opus-5-5:xhigh",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 71.3,
+   "unit": "%",
+   "cost_usd_per_task": 29.25
+  },
+  {
+   "id": "post_fable52:wandr_relaxed_score:opus-5-5:max",
+   "condition": "post_fable52:wandr_relaxed_score",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 72.3,
+   "unit": "%",
+   "cost_usd_per_task": 38.68
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:fable-5-2:low",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 26.9,
+   "unit": "points",
+   "cost_usd_per_task": 1.89
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:fable-5-2:medium",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 32.4,
+   "unit": "points",
+   "cost_usd_per_task": 2.66
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:fable-5-2:high",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 61.0,
+   "unit": "points",
+   "cost_usd_per_task": 9.99
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:fable-5-2:xhigh",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 74.1,
+   "unit": "points",
+   "cost_usd_per_task": 23.23
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:fable-5-2:max",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 83.5,
+   "unit": "points",
+   "cost_usd_per_task": 50.77
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:opus-5-5:low",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 6.3,
+   "unit": "points",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:opus-5-5:medium",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 19.1,
+   "unit": "points",
+   "cost_usd_per_task": 1.11
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:opus-5-5:high",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 29.7,
+   "unit": "points",
+   "cost_usd_per_task": 2.57
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:opus-5-5:xhigh",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 54.5,
+   "unit": "points",
+   "cost_usd_per_task": 8.91
+  },
+  {
+   "id": "post_fable52:benchcad_2_1_with_tools:opus-5-5:max",
+   "condition": "post_fable52:benchcad_2_1_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 65.3,
+   "unit": "points",
+   "cost_usd_per_task": 19.86
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:fable-5-2:low",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 68.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.19
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:fable-5-2:medium",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 68.6,
+   "unit": "%",
+   "cost_usd_per_task": 0.21
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:fable-5-2:high",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 71.5,
+   "unit": "%",
+   "cost_usd_per_task": 0.63
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:fable-5-2:xhigh",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 73.4,
+   "unit": "%",
+   "cost_usd_per_task": 1.48
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:fable-5-2:max",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 74.2,
+   "unit": "%",
+   "cost_usd_per_task": 4.51
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:opus-5-5:low",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 57.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.08
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:opus-5-5:medium",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 63.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.17
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:opus-5-5:high",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 63.9,
+   "unit": "%",
+   "cost_usd_per_task": 0.29
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:opus-5-5:xhigh",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 66.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.69
+  },
+  {
+   "id": "post_fable52:humanity_s_last_exam_with_tools:opus-5-5:max",
+   "condition": "post_fable52:humanity_s_last_exam_with_tools",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 67.7,
+   "unit": "%",
+   "cost_usd_per_task": 2.18
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:fable-5-2:low",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 64.2,
+   "unit": "%",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:fable-5-2:medium",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 66.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:fable-5-2:high",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 69.8,
+   "unit": "%",
+   "cost_usd_per_task": 0.07
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:fable-5-2:xhigh",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 71.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.15
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:fable-5-2:max",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 73.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.75
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:opus-5-5:low",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 57.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.02
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:opus-5-5:medium",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 59.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:opus-5-5:high",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 59.2,
+   "unit": "%",
+   "cost_usd_per_task": 0.03
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:opus-5-5:xhigh",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 62.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.08
+  },
+  {
+   "id": "post_fable52:chartography_no_tools:opus-5-5:max",
+   "condition": "post_fable52:chartography_no_tools",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 64.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.49
+  },
+  {
+   "id": "post_fable52:cve_rediscovery:opus-5-5:low",
+   "condition": "post_fable52:cve_rediscovery",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 59.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.11
+  },
+  {
+   "id": "post_fable52:cve_rediscovery:opus-5-5:medium",
+   "condition": "post_fable52:cve_rediscovery",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 66.1,
+   "unit": "%",
+   "cost_usd_per_task": 0.28
+  },
+  {
+   "id": "post_fable52:cve_rediscovery:opus-5-5:high",
+   "condition": "post_fable52:cve_rediscovery",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 70.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.43
+  },
+  {
+   "id": "post_fable52:cve_rediscovery:opus-5-5:xhigh",
+   "condition": "post_fable52:cve_rediscovery",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 76.4,
+   "unit": "%",
+   "cost_usd_per_task": 1.05
+  },
+  {
+   "id": "post_fable52:cve_rediscovery:opus-5-5:max",
+   "condition": "post_fable52:cve_rediscovery",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 81.3,
+   "unit": "%",
+   "cost_usd_per_task": 2.98
+  },
+  {
+   "id": "anth_tb40:opus-5-5:low",
+   "condition": "anth_tb40",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 38.5,
+   "unit": "%",
+   "cost_usd_per_task": 1.29,
+   "from_source": "post_opus55"
+  },
+  {
+   "id": "anth_tb40:opus-5-5:medium",
+   "condition": "anth_tb40",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 57.6,
+   "unit": "%",
+   "cost_usd_per_task": 2.94,
+   "from_source": "post_opus55"
+  },
+  {
+   "id": "anth_tb40:opus-5-5:high",
+   "condition": "anth_tb40",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 64.2,
+   "unit": "%",
+   "cost_usd_per_task": 3.88,
+   "from_source": "post_opus55"
+  },
+  {
+   "id": "anth_tb40:opus-5-5:xhigh",
+   "condition": "anth_tb40",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 66.4,
+   "unit": "%",
+   "cost_usd_per_task": 7.35,
+   "from_source": "post_opus55"
+  },
+  {
+   "id": "anth_tb40:opus-5-5:max",
+   "condition": "anth_tb40",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 64.8,
+   "unit": "%",
+   "cost_usd_per_task": 11.24,
+   "from_source": "post_opus55"
+  },
+  {
+   "id": "anth_tb40:haiku-5-5:low",
+   "condition": "anth_tb40",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 12.7,
+   "unit": "%",
+   "cost_usd_per_task": 0.42,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:haiku-5-5:medium",
+   "condition": "anth_tb40",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 20.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.68,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:haiku-5-5:high",
+   "condition": "anth_tb40",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 24.8,
+   "unit": "%",
+   "cost_usd_per_task": 1.04,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:haiku-5-5:xhigh",
+   "condition": "anth_tb40",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 31.5,
+   "unit": "%",
+   "cost_usd_per_task": 1.75,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:haiku-5-5:max",
+   "condition": "anth_tb40",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 39.2,
+   "unit": "%",
+   "cost_usd_per_task": 2.64,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:sonnet-5-5:low",
+   "condition": "anth_tb40",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 20.0,
+   "unit": "%",
+   "cost_usd_per_task": 0.62,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:sonnet-5-5:medium",
+   "condition": "anth_tb40",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 28.8,
+   "unit": "%",
+   "cost_usd_per_task": 0.68,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:sonnet-5-5:high",
+   "condition": "anth_tb40",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 43.0,
+   "unit": "%",
+   "cost_usd_per_task": 1.46,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:sonnet-5-5:xhigh",
+   "condition": "anth_tb40",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 61.5,
+   "unit": "%",
+   "cost_usd_per_task": 4.34,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "anth_tb40:sonnet-5-5:max",
+   "condition": "anth_tb40",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 70.6,
+   "unit": "%",
+   "cost_usd_per_task": 10.44,
+   "from_source": "post_haiku55"
+  },
+  {
+   "id": "docs_swepro_478:opus-5-5:low",
+   "condition": "docs_swepro_478",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 87.4,
+   "unit": "%",
+   "cost_usd_per_task": 0.11,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 | `low` | 87.4% of tasks solved | $0.11 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_478:opus-5-5:medium",
+   "condition": "docs_swepro_478",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 92.8,
+   "unit": "%",
+   "cost_usd_per_task": 0.21,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 | `medium` (default) | 92.8% of tasks solved | $0.21 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_478:opus-5-5:high",
+   "condition": "docs_swepro_478",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 95.3,
+   "unit": "%",
+   "cost_usd_per_task": 0.29,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 | `high` | 95.3% of tasks solved | $0.29 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_478:opus-5-5:xhigh",
+   "condition": "docs_swepro_478",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 96.7,
+   "unit": "%",
+   "cost_usd_per_task": 0.74,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 | `xhigh` | 96.7% of tasks solved (a single run) | $0.74 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_478_solved:sonnet-5-5:high",
+   "condition": "docs_swepro_478_solved",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 87.6,
+   "unit": "%",
+   "cost_usd_per_solved": 0.11,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Sonnet 5.5 | `high` (default) | 87.6% of tasks solved | $0.11 USD per solved task"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_478_solved:opus-5-5:low",
+   "condition": "docs_swepro_478_solved",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 87.4,
+   "unit": "%",
+   "cost_usd_per_solved": 0.12,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 | `low` | 87.4% of tasks solved | $0.12 USD per solved task"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_478_solved:opus-5-5:medium",
+   "condition": "docs_swepro_478_solved",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 92.8,
+   "unit": "%",
+   "cost_usd_per_solved": 0.22,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 | `medium` (default) | 92.8% of tasks solved | $0.22 USD per solved task"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_463_solved:fable-5-2:high",
+   "condition": "docs_swepro_463_solved",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 96.3,
+   "unit": "%",
+   "cost_usd_per_solved": 1.39,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Fable 5.2 at `high`, its default on the Messages API, solved 96.3% of tasks for $1.39 USD per solved task"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_463_solved:fable-5-2:low",
+   "condition": "docs_swepro_463_solved",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 94.6,
+   "unit": "%",
+   "cost_usd_per_solved": 0.39,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "At `low`, Fable 5.2 solved 94.6% for $0.39 USD per solved task"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_463_solved:opus-5-5:medium",
+   "condition": "docs_swepro_463_solved",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 93.1,
+   "unit": "%",
+   "cost_usd_per_solved": 0.22,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "at its default it solved 93.1% for $0.22 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_463_solved:opus-5-5:high",
+   "condition": "docs_swepro_463_solved",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 95.5,
+   "unit": "%",
+   "cost_usd_per_solved": 0.3,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "at `high` 95.5% for $0.30 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_swepro_463_solved:opus-5-5:xhigh",
+   "condition": "docs_swepro_463_solved",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 96.5,
+   "unit": "%",
+   "cost_usd_per_solved": 0.75,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "at `xhigh` 96.5% for $0.75 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_sonnet_medium_delta",
+   "condition": "docs_sonnet_medium_delta",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": null,
+   "unit": "delta",
+   "text_ko": "SWE-bench Pro 부분집합에서 medium 은 기본 high 보다 약 7점 낮고 과제당 비용은 약 59%. 내부 코딩 벤치마크에선 62.7% 대 77.8%.",
+   "text_en": "SWE-bench Pro subset: medium is ~7 pts below the default high for ~59% of the cost per task; internal coding benchmark 62.7% vs 77.8%.",
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "At `medium`, Claude Sonnet 5.5 scored about 7 points lower than at its default, `high`"
+    },
+    {
+     "source": "docs_costintel",
+     "quote": "for about 59% of the cost per task (2 runs each), and scored 62.7% compared with 77.8% on the internal agentic-coding benchmark"
+    }
+   ]
+  },
+  {
+   "id": "docs_escalation:low_then_high",
+   "condition": "docs_escalation",
+   "model": "claude-opus-5-5",
+   "effort": "low_then_high",
+   "score": 97,
+   "unit": "%",
+   "approx": true,
+   "cost_usd_per_task": 0.17,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "| `low`, failures re-run at `high` | About 97% | About $0.17 USD |"
+    }
+   ]
+  },
+  {
+   "id": "docs_escalation:medium_then_high",
+   "condition": "docs_escalation",
+   "model": "claude-opus-5-5",
+   "effort": "medium_then_high",
+   "score": 97,
+   "unit": "%",
+   "approx": true,
+   "cost_usd_per_task": 0.24,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "| `medium`, failures re-run at `high` | About 97% | About $0.24 USD |"
+    }
+   ]
+  },
+  {
+   "id": "docs_escalation:all_high",
+   "condition": "docs_escalation",
+   "model": "claude-opus-5-5",
+   "effort": "all_high",
+   "score": 95.3,
+   "unit": "%",
+   "approx": false,
+   "cost_usd_per_task": 0.29,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "| Everything at `high` | 95.3% | $0.29 USD |"
+    }
+   ]
+  },
+  {
+   "id": "docs_internal_coding:opus-5-5:low",
+   "condition": "docs_internal_coding",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 74.8,
+   "unit": "%",
+   "cost_usd_per_attempt": 0.35,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 alone solved 74.8% of attempts at `low` for $0.35 USD per attempt, 86.6% at `medium` for $0.84 USD, 88.4% at `high` for $1.38 USD, and 91.1% at `xhigh` for $4.11 USD."
+    }
+   ]
+  },
+  {
+   "id": "docs_internal_coding:opus-5-5:medium",
+   "condition": "docs_internal_coding",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 86.6,
+   "unit": "%",
+   "cost_usd_per_attempt": 0.84,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 alone solved 74.8% of attempts at `low` for $0.35 USD per attempt, 86.6% at `medium` for $0.84 USD, 88.4% at `high` for $1.38 USD, and 91.1% at `xhigh` for $4.11 USD."
+    }
+   ]
+  },
+  {
+   "id": "docs_internal_coding:opus-5-5:high",
+   "condition": "docs_internal_coding",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 88.4,
+   "unit": "%",
+   "cost_usd_per_attempt": 1.38,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 alone solved 74.8% of attempts at `low` for $0.35 USD per attempt, 86.6% at `medium` for $0.84 USD, 88.4% at `high` for $1.38 USD, and 91.1% at `xhigh` for $4.11 USD."
+    }
+   ]
+  },
+  {
+   "id": "docs_internal_coding:opus-5-5:xhigh",
+   "condition": "docs_internal_coding",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 91.1,
+   "unit": "%",
+   "cost_usd_per_attempt": 4.11,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 alone solved 74.8% of attempts at `low` for $0.35 USD per attempt, 86.6% at `medium` for $0.84 USD, 88.4% at `high` for $1.38 USD, and 91.1% at `xhigh` for $4.11 USD."
+    }
+   ]
+  },
+  {
+   "id": "docs_internal_coding:fable-5-2:medium",
+   "condition": "docs_internal_coding",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 88.9,
+   "unit": "%",
+   "cost_usd_per_attempt": 1.34,
+   "single_run": true,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "| Internal agentic-coding benchmark | Claude Fable 5.2 | `medium` | 88.9% (a single run) | $1.34 USD per attempt |"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:haiku-5-5:medium",
+   "condition": "docs_defect_search",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 0.577,
+   "unit": "F1",
+   "range_min": 0.55,
+   "range_max": 0.606,
+   "cost_usd_per_run": 25,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Haiku 5.5 alone: 0.577 (0.550 to 0.606), $25 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:sonnet-5-5:high",
+   "condition": "docs_defect_search",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 0.76,
+   "unit": "F1",
+   "range_min": 0.669,
+   "range_max": 0.788,
+   "cost_usd_per_run": 103,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Sonnet 5.5 alone: 0.760 (0.669 to 0.788), $103 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:opus-5-5:low",
+   "condition": "docs_defect_search",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 0.489,
+   "unit": "F1",
+   "range_min": 0.437,
+   "range_max": 0.551,
+   "cost_usd_per_run": 38,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 alone at `low`: 0.489 (0.437 to 0.551), $38 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:opus-5-5:medium",
+   "condition": "docs_defect_search",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 0.827,
+   "unit": "F1",
+   "range_min": 0.797,
+   "range_max": 0.85,
+   "cost_usd_per_run": 200,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "at `medium`: 0.827 (0.797 to 0.850), $200 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:opus-5-5:high",
+   "condition": "docs_defect_search",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 0.85,
+   "unit": "F1",
+   "range_min": 0.829,
+   "range_max": 0.876,
+   "cost_usd_per_run": 236,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "at `high`: 0.850 (0.829 to 0.876), $236 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:fable-5-2:low",
+   "condition": "docs_defect_search",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 0.866,
+   "unit": "F1",
+   "range_min": 0.852,
+   "range_max": 0.884,
+   "cost_usd_per_run": 357,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Fable 5.2 alone at `low`: 0.866 (0.852 to 0.884), $357 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:fable-5-2:medium",
+   "condition": "docs_defect_search",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 0.877,
+   "unit": "F1",
+   "range_min": 0.863,
+   "range_max": 0.884,
+   "cost_usd_per_run": 378,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "at `medium`: 0.877 (0.863 to 0.884), $378 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:fable-5-2:high",
+   "condition": "docs_defect_search",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 0.909,
+   "unit": "F1",
+   "range_min": 0.896,
+   "range_max": 0.925,
+   "cost_usd_per_run": 563,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "at `high`: 0.909 (0.896 to 0.925), $563 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:opus-5-5+sonnet_subagents",
+   "condition": "docs_defect_search",
+   "model": "claude-opus-5-5",
+   "effort": "high (orchestrator)",
+   "with": "sonnet_subagents",
+   "score": 0.831,
+   "unit": "F1",
+   "range_min": 0.814,
+   "range_max": 0.85,
+   "cost_usd_per_run": 139,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 with Claude Sonnet 5.5 subagents: 0.831 (0.814 to 0.850), $139 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_defect_search:opus-5-5+haiku_subagents",
+   "condition": "docs_defect_search",
+   "model": "claude-opus-5-5",
+   "effort": "high (orchestrator)",
+   "with": "haiku_subagents",
+   "score": 0.677,
+   "unit": "F1",
+   "range_min": 0.64,
+   "range_max": 0.718,
+   "cost_usd_per_run": 47,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "with Claude Haiku 5.5 subagents: 0.677 (0.640 to 0.718), $47 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_gpqa:haiku-5-5:medium",
+   "condition": "docs_gpqa",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 85,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Haiku 5.5 alone scored 85%, 6 points below Opus 5.5"
+    }
+   ],
+   "cost_note_ko": "Opus 5.5 의 약 1/20, Sonnet 5.5 의 약 1/10 비용(정답 1개당)"
+  },
+  {
+   "id": "docs_gpqa:sonnet-5-5:high",
+   "condition": "docs_gpqa",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 91,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Sonnet 5.5 alone tied Claude Opus 5.5 alone at 91% with refusals counted as wrong"
+    }
+   ]
+  },
+  {
+   "id": "docs_gpqa:opus-5-5:medium",
+   "condition": "docs_gpqa",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 91,
+   "unit": "%",
+   "answered_only": 93.5,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "which scored 91% with them counted as wrong and 93.5% on the questions it answered"
+    }
+   ]
+  },
+  {
+   "id": "docs_drb2:fable-5-2:low",
+   "condition": "docs_drb2",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 54.5,
+   "unit": "%",
+   "cost_usd_per_task": 1.49,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Fable 5.2 | `low` | Rubric score 54.5% | $1.49 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_drb2:fable-5-2:medium",
+   "condition": "docs_drb2",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 55.0,
+   "unit": "%",
+   "cost_usd_per_task": 2.16,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Fable 5.2 | `medium` | Rubric score 55.0% | $2.16 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_drb2:fable-5-2:high",
+   "condition": "docs_drb2",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 57.7,
+   "unit": "%",
+   "cost_usd_per_task": 4.82,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Fable 5.2 | `high` (default on the Messages API) | Rubric score 57.7% | $4.82 USD"
+    }
+   ]
+  },
+  {
+   "id": "docs_drb2:cross_model",
+   "condition": "docs_drb2",
+   "model": null,
+   "effort": "default",
+   "score": null,
+   "unit": "relative",
+   "text_ko": "기본 effort 에서 Opus 5.5 는 Sonnet 5.5 보다 2.4점 높고 비용 1.5배. Fable 5.2 는 Sonnet 5.5 의 4.3배 비용에 점수 향상이 측정되지 않음.",
+   "text_en": "At default effort Opus 5.5 scored 2.4 pts above Sonnet 5.5 for 1.5x the cost; Fable 5.2 cost 4.3x Sonnet with no measurable gain.",
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 scored 2.4 points above Claude Sonnet 5.5 for 1.5 times the cost per task. Claude Fable 5.2 cost 4.3 times as much as Claude Sonnet 5.5 for no measurable gain in score"
+    }
+   ]
+  },
+  {
+   "id": "docs_draco:opus_low",
+   "condition": "docs_drb2",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": null,
+   "unit": "relative",
+   "text_ko": "조사형 벤치마크 DRACO 에서 Opus 5.5 low 는 medium 보다 13.3점 낮았다(대신 시간 84% 절감).",
+   "text_en": "DRACO (research): Opus 5.5 at low scored 13.3 pts below medium, in 84% less time.",
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "Claude Opus 5.5 scored 13.3 points lower at `low` than at `medium` on DRACO"
+    },
+    {
+     "source": "docs_costintel",
+     "quote": "At `low`, Claude Opus 5.5’s typical task took 84% less time than at `medium` on DRACO"
+    }
+   ]
+  },
+  {
+   "id": "docs_cma_tasks:haiku-5-5:medium",
+   "condition": "docs_cma_tasks",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 93,
+   "unit": "%",
+   "cost_usd_per_passed": 0.011,
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "| Claude Managed Agents task set<sup>[25](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence#refs)</sup>, 79 tasks | Claude Haiku 5.5 | `medium` | 93% of attempts passed (a single run) | About $0.011 USD per passed attempt |"
+    }
+   ]
+  },
+  {
+   "id": "docs_haiku_subagents_coding",
+   "condition": "docs_cma_tasks",
+   "model": "claude-haiku-5-5",
+   "effort": "subagent",
+   "score": null,
+   "unit": "relative",
+   "text_ko": "Opus 5.5(medium)에 Haiku 5.5 서브에이전트를 붙이면 과제당 비용 32%↓, 통과율 약 4%p↓ — effort 를 낮춘 것과 비슷한 효과.",
+   "text_en": "Adding Haiku 5.5 subagents to Opus 5.5 (medium) cut cost per attempt 32% and pass rate ~4 pts - about what lowering effort does.",
+   "evidence": [
+    {
+     "source": "docs_costintel",
+     "quote": "cut cost per attempt by 32% and the pass rate by about 4 percentage points"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:hle_tools:fable-5-2",
+   "condition": "posts_headline",
+   "row": "hle_tools",
+   "model": "claude-fable-5-2",
+   "effort": "best reported",
+   "score": 74.2,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_fable52",
+     "quote": "| 74.2% | 65.6% | 67.7% | 57.2% | —"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:hle_tools:opus-5-5",
+   "condition": "posts_headline",
+   "row": "hle_tools",
+   "model": "claude-opus-5-5",
+   "effort": "best reported",
+   "score": 67.7,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_opus55",
+     "quote": "67.7%with tools | 65.6%with tools | 63.6%with tools | 57.2%with tools"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:hle_tools:sonnet-5-5",
+   "condition": "posts_headline",
+   "row": "hle_tools",
+   "model": "claude-sonnet-5-5",
+   "effort": "best reported",
+   "score": 64.5,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_sonnet55",
+     "quote": "64.5%with tools | 54.9%with tools | 67.7%with tools"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:hle_tools:haiku-5-5",
+   "condition": "posts_headline",
+   "row": "hle_tools",
+   "model": "claude-haiku-5-5",
+   "effort": "best reported",
+   "score": 57.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "57.4%with tools | 18.7%with tools"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:chartography_notools:fable-5-2",
+   "condition": "posts_headline",
+   "row": "chartography_notools",
+   "model": "claude-fable-5-2",
+   "effort": "best reported",
+   "score": 73.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_fable52",
+     "quote": "| 73.4% | 44.8% | 64.4% | 71.0% | 72.5%"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:chartography_notools:opus-5-5",
+   "condition": "posts_headline",
+   "row": "chartography_notools",
+   "model": "claude-opus-5-5",
+   "effort": "best reported",
+   "score": 64.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_sonnet55",
+     "quote": "61.6%no tools | 15.6%no tools | 64.4%no tools"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:chartography_notools:sonnet-5-5",
+   "condition": "posts_headline",
+   "row": "chartography_notools",
+   "model": "claude-sonnet-5-5",
+   "effort": "best reported",
+   "score": 61.6,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_sonnet55",
+     "quote": "61.6%no tools | 15.6%no tools | 64.4%no tools"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:chartography_notools:haiku-5-5",
+   "condition": "posts_headline",
+   "row": "chartography_notools",
+   "model": "claude-haiku-5-5",
+   "effort": "best reported",
+   "score": 46.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "46.4%no tools | 6.4%no tools | 29.1%no tools"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:osworld_offline_fablepost:fable-5-2",
+   "condition": "posts_headline",
+   "row": "osworld_offline_fablepost",
+   "model": "claude-fable-5-2",
+   "effort": "best reported",
+   "score": 89.3,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_fable52",
+     "quote": "| 89.3% | 83.5% | 87.2% | 79.5% | 81.5%"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:osworld_offline_fablepost:opus-5-5",
+   "condition": "posts_headline",
+   "row": "osworld_offline_fablepost",
+   "model": "claude-opus-5-5",
+   "effort": "best reported",
+   "score": 87.2,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_fable52",
+     "quote": "| 89.3% | 83.5% | 87.2% | 79.5% | 81.5%"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:osworld_offline_haikupost:sonnet-5-5",
+   "condition": "posts_headline",
+   "row": "osworld_offline_haikupost",
+   "model": "claude-sonnet-5-5",
+   "effort": "best reported",
+   "score": 83.9,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "83.9%Offline subset"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:osworld_offline_haikupost:haiku-5-5",
+   "condition": "posts_headline",
+   "row": "osworld_offline_haikupost",
+   "model": "claude-haiku-5-5",
+   "effort": "best reported",
+   "score": 72.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "72.4%Offline subset"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:osworld_full_partial:opus-5-5",
+   "condition": "posts_headline",
+   "row": "osworld_full_partial",
+   "model": "claude-opus-5-5",
+   "effort": "best reported",
+   "score": 81.8,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_opus55",
+     "quote": "81.8%partial | 80.7%partial | 74.0%partial"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:osworld_full_partial:sonnet-5-5",
+   "condition": "posts_headline",
+   "row": "osworld_full_partial",
+   "model": "claude-sonnet-5-5",
+   "effort": "best reported",
+   "score": 80.1,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_sonnet55",
+     "quote": "80.1%partial | 57.0%partial | 81.8%partial"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:tb40_best:opus-5-5",
+   "condition": "posts_headline",
+   "row": "tb40_best",
+   "model": "claude-opus-5-5",
+   "effort": "best reported",
+   "score": 66.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_opus55",
+     "quote": "Terminal-Bench 4.0 results are reported for Claude Opus 5.5 at xhigh effort"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:tb40_best:sonnet-5-5",
+   "condition": "posts_headline",
+   "row": "tb40_best",
+   "model": "claude-sonnet-5-5",
+   "effort": "best reported",
+   "score": 70.6,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_sonnet55",
+     "quote": "Sonnet 5.5 scores 70.6% on Terminal-Bench 4.0"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:tb40_best:haiku-5-5",
+   "condition": "posts_headline",
+   "row": "tb40_best",
+   "model": "claude-haiku-5-5",
+   "effort": "best reported",
+   "score": 39.2,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "| 39.2% | 0.0% | 16.4% | | 70.6%"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:frontiercode_v1_1_best:opus-5-5",
+   "condition": "posts_headline",
+   "row": "frontiercode_v1_1_best",
+   "model": "claude-opus-5-5",
+   "effort": "best reported",
+   "score": 54.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_opus55",
+     "quote": "54.4% | 50.3% | 48.0% | 53.3% | 47.5%"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:frontiercode_v1_1_best:sonnet-5-5",
+   "condition": "posts_headline",
+   "row": "frontiercode_v1_1_best",
+   "model": "claude-sonnet-5-5",
+   "effort": "best reported",
+   "score": 52.1,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_sonnet55",
+     "quote": "52.1%Xhigh"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:frontiercode_v1_1_best:haiku-5-5",
+   "condition": "posts_headline",
+   "row": "frontiercode_v1_1_best",
+   "model": "claude-haiku-5-5",
+   "effort": "best reported",
+   "score": 46.4,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_haiku55",
+     "quote": "| 46.4% | — | 42.4% | | 52.1%Xhigh"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:frontiercode_v2_0_best:fable-5-2",
+   "condition": "posts_headline",
+   "row": "frontiercode_v2_0_best",
+   "model": "claude-fable-5-2",
+   "effort": "best reported",
+   "score": 49.1,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_fable52",
+     "quote": "49.1%Xhigh effort"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:frontiercode_v2_0_best:opus-5-5",
+   "condition": "posts_headline",
+   "row": "frontiercode_v2_0_best",
+   "model": "claude-opus-5-5",
+   "effort": "best reported",
+   "score": 45.5,
+   "unit": "%",
+   "evidence": [
+    {
+     "source": "post_fable52",
+     "quote": "| 49.1%Xhigh effort | 32.4%Xhigh effort | 45.5% |"
+    }
+   ]
+  },
+  {
+   "id": "posts_headline:tb40_best:fable-5-2",
+   "condition": "posts_headline",
+   "row": "tb40_best",
+   "model": "claude-fable-5-2",
+   "effort": null,
+   "score": null,
+   "unit": "%",
+   "status": "비공개(발표문에 없음)"
+  },
+  {
+   "id": "posts_headline:frontiercode_v1_1_best:fable-5-2",
+   "condition": "posts_headline",
+   "row": "frontiercode_v1_1_best",
+   "model": "claude-fable-5-2",
+   "effort": null,
+   "score": null,
+   "unit": "%",
+   "status": "비공개(발표문에 없음)"
+  },
+  {
+   "id": "posts_headline:frontiercode_v2_0_best:sonnet-5-5",
+   "condition": "posts_headline",
+   "row": "frontiercode_v2_0_best",
+   "model": "claude-sonnet-5-5",
+   "effort": null,
+   "score": null,
+   "unit": "%",
+   "status": "비공개(발표문에 없음)"
+  },
+  {
+   "id": "posts_headline:frontiercode_v2_0_best:haiku-5-5",
+   "condition": "posts_headline",
+   "row": "frontiercode_v2_0_best",
+   "model": "claude-haiku-5-5",
+   "effort": null,
+   "score": null,
+   "unit": "%",
+   "status": "비공개(발표문에 없음)"
+  }
+ ],
+ "recommendations": {
+  "work_types": [
+   {
+    "id": "quick",
+    "ko": "빠른 수정·질문·코드 탐색",
+    "en": "Quick edits, questions, code exploration"
+   },
+   {
+    "id": "feature",
+    "ko": "일상 기능 구현(범위가 분명한 일)",
+    "en": "Everyday feature work (clear scope)"
+   },
+   {
+    "id": "bugfix",
+    "ko": "기존 코드 버그 수정·디버깅",
+    "en": "Bug fixing / debugging in an existing codebase"
+   },
+   {
+    "id": "longrun",
+    "ko": "대규모 리팩터·마이그레이션·장시간 자율 작업",
+    "en": "Large refactors, migrations, long autonomous runs"
+   },
+   {
+    "id": "review",
+    "ko": "코드 리뷰·보안 점검",
+    "en": "Code review and security audits"
+   },
+   {
+    "id": "knowledge",
+    "ko": "문서·리서치·보고서(지식 작업)",
+    "en": "Docs, research, reports (knowledge work)"
+   },
+   {
+    "id": "bulk",
+    "ko": "대량 반복·서브에이전트(검색·요약·분류)",
+    "en": "Bulk/repetitive work, subagents (search, summarise, classify)"
+   }
+  ],
+  "preferences": [
+   {
+    "id": "cost",
+    "ko": "비용 중시",
+    "en": "Cost first"
+   },
+   {
+    "id": "balanced",
+    "ko": "균형",
+    "en": "Balanced"
+   },
+   {
+    "id": "accuracy",
+    "ko": "정확도 중시",
+    "en": "Accuracy first"
+   }
+  ],
+  "matrix": [
+   {
+    "work": "quick",
+    "preference": "cost",
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "alternative": null,
+    "evidence": [
+     "aa_index:sonnet-5-5:low"
+    ],
+    "alt_evidence": [],
+    "why_ko": "결과를 바로 검토하는 짧은 일은 low 가 공식 권장. Sonnet low 는 AA 지수 25.6, 과제당 $0.51.",
+    "why_en": "Docs recommend low for quick exchanges you review. Sonnet low: AA index 25.6 at $0.51/task."
+   },
+   {
+    "work": "quick",
+    "preference": "balanced",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "alternative": null,
+    "evidence": [
+     "aa_index:sonnet-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Claude Code 기본 effort(medium). AA 지수 30.9, 과제당 $0.78.",
+    "why_en": "Claude Code default effort (medium). AA index 30.9 at $0.78/task."
+   },
+   {
+    "work": "quick",
+    "preference": "accuracy",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "alternative": null,
+    "evidence": [
+     "aa_index:opus-5-5:low",
+     "anth_tb40:opus-5-5:low",
+     "anth_tb40:sonnet-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Opus low(AA 34.8, $0.98)가 Sonnet medium(30.9, $0.78)보다 높다. TB 4.0 도 38.5% 대 28.8%.",
+    "why_en": "Opus low (AA 34.8, $0.98) beats Sonnet medium (30.9, $0.78); TB 4.0 38.5% vs 28.8%."
+   },
+   {
+    "work": "feature",
+    "preference": "cost",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "low"
+    },
+    "evidence": [
+     "docs_swepro_478_solved:sonnet-5-5:high",
+     "docs_swepro_478_solved:opus-5-5:low",
+     "docs_sonnet_medium_delta"
+    ],
+    "alt_evidence": [
+     "docs_swepro_478_solved:opus-5-5:low"
+    ],
+    "why_ko": "SWE-bench Pro 부분집합: Sonnet high 87.6%($0.11/해결) ≈ Opus low 87.4%($0.12). Sonnet 을 medium 으로 낮추면 약 7점 손해.",
+    "why_en": "SWE-bench Pro subset: Sonnet high 87.6% ($0.11/solved) ~ Opus low 87.4% ($0.12). Sonnet at medium loses ~7 pts."
+   },
+   {
+    "work": "feature",
+    "preference": "balanced",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "alternative": null,
+    "evidence": [
+     "docs_swepro_478:opus-5-5:medium",
+     "aa_index:opus-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Opus 5.5 기본값. 92.8%, 과제당 $0.21. 공식 문서도 '범위가 분명한 일상 개발엔 medium'.",
+    "why_en": "Opus 5.5 default: 92.8% at $0.21/task; docs: medium fits clearly scoped day-to-day work."
+   },
+   {
+    "work": "feature",
+    "preference": "accuracy",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "alternative": null,
+    "evidence": [
+     "docs_swepro_478:opus-5-5:high",
+     "docs_swepro_478:opus-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "high 는 95.3%($0.29) — medium 보다 2.5점 높고 비용 약 1.4배.",
+    "why_en": "high: 95.3% ($0.29) - +2.5 pts over medium for ~1.4x cost."
+   },
+   {
+    "work": "bugfix",
+    "preference": "cost",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "alternative": null,
+    "evidence": [
+     "docs_escalation:low_then_high",
+     "docs_escalation:all_high"
+    ],
+    "alt_evidence": [],
+    "why_ko": "low 로 먼저 시도하고 실패한 것만 /effort high 로 재시도: 약 97%, 과제당 약 $0.17(전부 high 는 95.3%, $0.29). 테스트처럼 실패를 알아챌 신호가 있을 때만.",
+    "why_en": "Run low first, re-run failures at high: ~97% at ~$0.17/task vs all-high 95.3% at $0.29. Needs a failure signal (tests)."
+   },
+   {
+    "work": "bugfix",
+    "preference": "balanced",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "alternative": null,
+    "evidence": [
+     "docs_swepro_478:opus-5-5:high"
+    ],
+    "alt_evidence": [],
+    "why_ko": "공식 문서: 'high 는 기존 코드의 버그 수정처럼 검증이 중요한 일'. 95.3%, $0.29.",
+    "why_en": "Docs: high is for work where verification matters, e.g. fixing a bug in an existing codebase. 95.3%, $0.29."
+   },
+   {
+    "work": "bugfix",
+    "preference": "accuracy",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "alternative": {
+     "model": "claude-fable-5-2",
+     "effort": "high"
+    },
+    "evidence": [
+     "docs_swepro_478:opus-5-5:xhigh",
+     "docs_internal_coding:opus-5-5:xhigh"
+    ],
+    "alt_evidence": [
+     "docs_swepro_463_solved:fable-5-2:high",
+     "docs_swepro_463_solved:opus-5-5:xhigh"
+    ],
+    "why_ko": "xhigh 96.7%($0.74, high 의 2.5배 비용). 원인을 전혀 모르는 문제는 Fable 5.2 high 도 후보.",
+    "why_en": "xhigh 96.7% ($0.74, 2.5x high). For root causes nobody understands, Fable 5.2 high is the alternative."
+   },
+   {
+    "work": "longrun",
+    "preference": "cost",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "alternative": null,
+    "evidence": [
+     "anth_tb40:opus-5-5:medium",
+     "anth_tb40:sonnet-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "긴 에이전트 작업(TB 4.0)에서 Opus medium 57.6%($2.94) ≫ Sonnet medium 28.8%. 싼 모델이 오히려 비싸지는 구간.",
+    "why_en": "Long agentic runs (TB 4.0): Opus medium 57.6% ($2.94) vs Sonnet medium 28.8% - the cheap model gets expensive here."
+   },
+   {
+    "work": "longrun",
+    "preference": "balanced",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "alternative": null,
+    "evidence": [
+     "post_fable52:frontiercode_2_0:opus-5-5:xhigh",
+     "post_fable52:frontiercode_2_0:opus-5-5:high",
+     "anth_tb40:opus-5-5:xhigh"
+    ],
+    "alt_evidence": [],
+    "why_ko": "공식 문서: xhigh 는 30분 넘는 장시간 작업용. FrontierCode 2.0 에서 high 34.5% → xhigh 43.4%.",
+    "why_en": "Docs: xhigh is for runs over 30 minutes. FrontierCode 2.0: high 34.5% -> xhigh 43.4%."
+   },
+   {
+    "work": "longrun",
+    "preference": "accuracy",
+    "model": "claude-fable-5-2",
+    "effort": "high",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh"
+    },
+    "evidence": [
+     "post_fable52:frontiercode_2_0:fable-5-2:high",
+     "post_fable52:frontiercode_2_0:opus-5-5:max",
+     "post_fable52:frontiercode_2_0:fable-5-2:xhigh"
+    ],
+    "alt_evidence": [
+     "post_fable52:frontiercode_2_0:opus-5-5:xhigh",
+     "anth_tb40:opus-5-5:xhigh"
+    ],
+    "why_ko": "Fable 5.2 high 45.3%($6.72) ≈ Opus max 45.5%($12.82)를 절반 비용에. xhigh 49.1% 최고. Fable 은 high 부터 시작이 공식 권장.",
+    "why_en": "Fable 5.2 high 45.3% ($6.72) ~ Opus max 45.5% ($12.82) at half the cost; xhigh 49.1% is the best. Start Fable at high."
+   },
+   {
+    "work": "review",
+    "preference": "cost",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "alternative": null,
+    "evidence": [
+     "docs_defect_search:opus-5-5:low",
+     "docs_defect_search:opus-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "결함 탐색에서 Opus low 는 F1 0.489 로 급락, medium 0.827. 리뷰는 low 로 내리지 말 것.",
+    "why_en": "Defect search: Opus low drops to F1 0.489 vs 0.827 at medium. Don't run reviews at low."
+   },
+   {
+    "work": "review",
+    "preference": "balanced",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "alternative": null,
+    "evidence": [
+     "docs_defect_search:opus-5-5:high"
+    ],
+    "alt_evidence": [],
+    "why_ko": "F1 0.850. 예외가 많은 일일수록 effort 가 값어치를 한다.",
+    "why_en": "F1 0.850. Effort pays off most on edge-case-heavy work."
+   },
+   {
+    "work": "review",
+    "preference": "accuracy",
+    "model": "claude-fable-5-2",
+    "effort": "high",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh"
+    },
+    "evidence": [
+     "docs_defect_search:fable-5-2:high",
+     "docs_defect_search:opus-5-5:high"
+    ],
+    "alt_evidence": [
+     "docs_swepro_478:opus-5-5:xhigh",
+     "docs_swepro_478:opus-5-5:high"
+    ],
+    "why_ko": "Fable 5.2 high F1 0.909(Opus high 0.850 의 2.4배 비용). 보안 요청은 안전장치로 다른 모델로 넘어갈 수 있음.",
+    "why_en": "Fable 5.2 high F1 0.909 (2.4x the cost of Opus high at 0.850). Security requests may fall back to another model."
+   },
+   {
+    "work": "knowledge",
+    "preference": "cost",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "alternative": null,
+    "evidence": [
+     "aa_gdpval:sonnet-5-5:high",
+     "aa_gdpval:opus-5-5:medium",
+     "aa_briefcase:sonnet-5-5:high",
+     "aa_briefcase:opus-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "GDPval-AA: Sonnet high 1552 vs Opus medium 1592, AA-Briefcase: 1630 vs 1612 — 비슷한 수준을 더 싸게(AA 과제당 $1.64 vs $2.45).",
+    "why_en": "GDPval-AA: Sonnet high 1552 vs Opus medium 1592; AA-Briefcase 1630 vs 1612 - similar level for less ($1.64 vs $2.45 AA cost/task)."
+   },
+   {
+    "work": "knowledge",
+    "preference": "balanced",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "alternative": null,
+    "evidence": [
+     "docs_drb2:cross_model",
+     "aa_gdpval:opus-5-5:medium",
+     "aa_gdpval:sonnet-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "같은 medium 이면 Opus 1592 ≫ Sonnet 1329(GDPval-AA). 리서치 보고서에서도 Opus 가 2.4점 높고 비용 1.5배.",
+    "why_en": "At the same medium effort Opus 1592 >> Sonnet 1329 (GDPval-AA). Research reports: Opus +2.4 pts for 1.5x cost."
+   },
+   {
+    "work": "knowledge",
+    "preference": "accuracy",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "alternative": null,
+    "evidence": [
+     "aa_gdpval:opus-5-5:xhigh",
+     "aa_briefcase:opus-5-5:xhigh",
+     "docs_drb2:cross_model"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Opus xhigh: GDPval-AA 1839, AA-Briefcase 1753. 리서치에선 Fable 이 비용만큼 더 낫다는 측정이 없음.",
+    "why_en": "Opus xhigh: GDPval-AA 1839, AA-Briefcase 1753. No measured research gain from Fable worth its cost."
+   },
+   {
+    "work": "bulk",
+    "preference": "cost",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "alternative": null,
+    "evidence": [
+     "aa_index:haiku-5-5:low"
+    ],
+    "alt_evidence": [],
+    "why_ko": "공식 문서: 채팅·짧은 도구 작업·대량 요청은 Haiku low. AA 과제당 $0.125.",
+    "why_en": "Docs: Haiku low for chat, short tool tasks and simple high-volume requests. AA $0.125/task."
+   },
+   {
+    "work": "bulk",
+    "preference": "balanced",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "alternative": null,
+    "evidence": [
+     "docs_cma_tasks:haiku-5-5:medium",
+     "docs_gpqa:haiku-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Haiku 기본값. 에이전트 과제 93% 통과(통과당 약 $0.011), GPQA 85%(Opus 의 1/20 비용).",
+    "why_en": "Haiku default. 93% of agent tasks passed (~$0.011 per pass); GPQA 85% at ~1/20 of Opus cost."
+   },
+   {
+    "work": "bulk",
+    "preference": "accuracy",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "alternative": null,
+    "evidence": [
+     "docs_defect_search:opus-5-5+sonnet_subagents",
+     "docs_defect_search:opus-5-5+haiku_subagents"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Opus 지휘 + Sonnet 서브에이전트 F1 0.831 vs Haiku 서브에이전트 0.677.",
+    "why_en": "Opus orchestrator + Sonnet subagents F1 0.831 vs Haiku subagents 0.677."
+   }
+  ],
+  "plan_rules": [
+   {
+    "plans": [
+     "free"
+    ],
+    "rule": "no_claude_code",
+    "ko": "Free 플랜은 Claude Code 를 쓸 수 없다. Pro 이상 또는 API 계정이 필요.",
+    "en": "Claude Code is not included in Free; use Pro or higher, or an API account."
+   },
+   {
+    "plans": [
+     "pro",
+     "team_standard"
+    ],
+    "rule": "fable_costs_credits",
+    "ko": "Fable 은 구독 한도에 포함되지 않고 '사용 크레딧'(API 단가)으로 과금된다. 추천이 Fable 이면 대안(Opus 5.5)을 기본으로 둔다.",
+    "en": "Fable is not in plan limits; it bills usage credits at API rates. Where Fable is recommended, the Opus 5.5 alternative becomes the default."
+   },
+   {
+    "plans": [
+     "max",
+     "ultra",
+     "team_premium"
+    ],
+    "rule": "fable_half_weekly",
+    "ko": "Fable 은 주간 한도의 최대 50%까지 포함. 다른 모델보다 한도를 빨리 쓴다.",
+    "en": "Fable is included up to 50% of the weekly limit and uses limits faster than other models."
+   },
+   {
+    "plans": [
+     "enterprise",
+     "api"
+    ],
+    "rule": "pay_per_token",
+    "ko": "토큰 단가로 과금되므로 '과제당 비용' 수치가 그대로 청구액이 된다.",
+    "en": "Billed per token, so cost-per-task figures translate directly into your bill."
+   },
+   {
+    "plans": [
+     "pro"
+    ],
+    "rule": "stretch_limits",
+    "ko": "한도가 가장 작으므로, 반복적인 일은 Sonnet 으로 내려 한도를 아낀다(한도 소모 속도는 모델·대화 길이에 따라 다름).",
+    "en": "Smallest limits: move routine work to Sonnet to stretch them (how fast limits drain depends on model and conversation length)."
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "docs_models",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "title": "Models overview",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "docs_pricing",
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "title": "Pricing",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "docs_effort",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+   "title": "Effort",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "docs_costintel",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+   "title": "Optimizing for cost and intelligence",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "docs_release",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "title": "Release notes",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "post_opus55",
+   "url": "https://www.anthropic.com/news/claude-opus-5-5",
+   "title": "Introducing Claude Opus 5.5",
+   "publisher": "Anthropic",
+   "published": "2026-09-22",
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "post_sonnet55",
+   "url": "https://www.anthropic.com/news/claude-sonnet-5-5",
+   "title": "Introducing Claude Sonnet 5.5",
+   "publisher": "Anthropic",
+   "published": "2026-09-28",
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "post_haiku55",
+   "url": "https://www.anthropic.com/news/claude-haiku-5-5",
+   "title": "Introducing Claude Haiku 5.5",
+   "publisher": "Anthropic",
+   "published": "2026-10-07",
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "post_fable52",
+   "url": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2",
+   "title": "Claude Fable 5.2 and Mythos 5.2",
+   "publisher": "Anthropic",
+   "published": "2026-11-09",
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cc_model_config",
+   "url": "https://code.claude.com/docs/en/model-config",
+   "title": "Claude Code: Model configuration",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cc_settings_ref",
+   "url": "https://code.claude.com/docs/en/settings-reference",
+   "title": "Claude Code: Settings reference",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cc_settings",
+   "url": "https://code.claude.com/docs/en/settings",
+   "title": "Claude Code: Settings",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cc_subagents",
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "title": "Claude Code: Subagents",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cc_costs",
+   "url": "https://code.claude.com/docs/en/costs",
+   "title": "Claude Code: Manage costs",
+   "publisher": "Anthropic docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cc_blog_choose",
+   "url": "https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code",
+   "title": "Choosing a Claude model and effort level in Claude Code",
+   "publisher": "Anthropic (Claude blog)",
+   "published": null,
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cc_blog_effort",
+   "url": "https://claude.dev/blog/spending-your-effort/",
+   "title": "Using Claude Code: Spending your effort",
+   "publisher": "Anthropic (Claude blog)",
+   "published": null,
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "pricing_plans",
+   "url": "https://claude.com/pricing",
+   "title": "Claude pricing (plans)",
+   "publisher": "Anthropic",
+   "published": null,
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "support_cc_plans",
+   "url": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
+   "title": "Use Claude Code with your Pro, Max, or Ultra plan",
+   "publisher": "Claude Help Center",
+   "published": null,
+   "kind": "support",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "support_fable",
+   "url": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+   "title": "Claude Fable models on your plan",
+   "publisher": "Claude Help Center",
+   "published": null,
+   "kind": "support",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "support_ultra",
+   "url": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+   "title": "What is the Ultra plan?",
+   "publisher": "Claude Help Center",
+   "published": null,
+   "kind": "support",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_index",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "title": "Artificial Analysis model leaderboard (Intelligence Index v5.0.2)",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_method",
+   "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+   "title": "Artificial Analysis: Intelligence benchmarking methodology",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_gdpval",
+   "url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+   "title": "GDPval-AA v2.1 leaderboard",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_briefcase",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "title": "AA-Briefcase v1.1 leaderboard",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "tbench",
+   "url": "https://www.tbench.ai/",
+   "title": "Terminal-Bench 4.1 official leaderboard",
+   "publisher": "Terminal-Bench (Harbor)",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  }
+ ]
+}
