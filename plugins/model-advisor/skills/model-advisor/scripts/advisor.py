@@ -4,6 +4,7 @@
 Subcommands
   scan        read the current Claude Code setup (read-only, secret-safe)
   recommend   recommendation + evidence for a plan / work types / preference
+  orchestrate subagent line-up: model + effort per role, cross-vendor reference, Codex/Antigravity guidance (read-only)
   plan        build a change plan (diff) and save it to a file; prints a plan id
   apply       apply a saved plan after backup (requires --confirm <plan id>)
   backups     list backups
@@ -45,14 +46,23 @@ COST_KEYS = {"cost_usd_per_task": "/task", "cost_usd_per_solved": "/solved task"
              "cost_usd_per_attempt": "/attempt", "cost_usd_per_trial": "/trial", "cost_usd_per_passed": "/passed attempt"}
 PLANS = ["free", "pro", "max", "ultra", "team_standard", "team_premium", "enterprise", "api"]
 FABLE_CREDIT_PLANS = {"pro", "team_standard"}
-AGENT_ROLES = [  # (work type, regex on name+description)
+AGENT_ROLES = [  # (work type, regex on name+description) — first match wins; exact role-agent names are matched before this
     ("review", r"review|audit|secur|verif|qa\b|lint|리뷰|검증|보안|점검|감사"),
     ("bugfix", r"\bfix|debug|bug|incident|버그|디버그|장애"),
+    ("computer", r"computer[ -]?use|computer[ -]?operator|desktop|\bgui\b|컴퓨터 ?유즈|데스크톱|화면 ?조작"),
+    ("browser", r"browser|playwright|selenium|puppeteer|\be2e\b|web ?test|브라우저|웹 ?테스트"),
+    ("video_code", r"video[ -]?(maker|making|production|render|edit)|animation|motion ?graphic|remotion|영상 ?(제작|만들|편집)|애니메이션|모션"),
+    ("vision", r"vision|image|screenshot|chart|visual|이미지|스크린샷|차트|시각"),
     ("longrun", r"refactor|migrat|architect|design|설계|이관|리팩터|마이그레이션"),
     ("knowledge", r"\bdoc|write|writer|summar|report|research|문서|요약|보고|작성|조사|리서치"),
+    ("science", r"\bmath|science|scientif|statistic|data ?analy|analyst|수학|과학|통계|데이터 ?분석"),
+    ("feature", r"implement|feature|구현|기능 ?개발"),
     ("bulk", r"explor|search|lookup|locate|grep|find|scan|index|탐색|검색|찾"),
     ("quick", r"quick|fast|simple|빠른|단순"),
 ]
+SUBAGENT_WORKS = {"bulk", "computer", "browser"}  # roles that live in subagents; they don't set the main session model
+VENDOR_NAME = {"anthropic": "Claude", "openai": "GPT", "google": "Gemini"}
+TOOLS = ["claude", "codex", "antigravity", "all"]
 
 T = {
     "ko": {
@@ -68,6 +78,16 @@ T = {
         "subagent_sug": "서브에이전트 제안", "keep": "유지(역할을 판단할 근거 없음)",
         "max_tip": "max 는 설정에 저장할 수 없어 xhigh 로 저장합니다. 필요할 때 세션에서 /effort max.",
         "fable_credit": "이 플랜에선 Fable 이 사용 크레딧(API 단가)으로 과금되어 대안으로 바꿨습니다. 원하면 /model fable.",
+        "grade": "근거 강도", "orch_title": "서브에이전트 배치(역할별 모델·effort)",
+        "cross": "회사 간 같은 조건 비교(참고 · 다른 도구에 맡길지 판단용)", "cross_none": "같은 조건으로 세 회사를 잰 공개 시험 없음",
+        "budget": "AA 지수 · 과제당 ${} 이하 최고", "missing": "측정 없음",
+        "existing": "지금 있는 서브에이전트와 맞추기", "use_agent": "적용하려면: plan ... --agent {n}=suggested",
+        "no_agent": "이 역할의 서브에이전트가 없음 — 만들려면: plan ... --create-agent {r}",
+        "codex_title": "Codex 안내(이 스킬은 Codex 파일을 만들거나 고치지 않음)",
+        "agy_title": "Antigravity 안내(이 스킬은 Antigravity 파일을 만들거나 고치지 않음)",
+        "tool_hint": "Codex · Antigravity 에서 같은 역할을 어떻게 설정하는지는 --tool all", "new_file": "새 파일",
+        "exists": "이미 있는 파일입니다: {p} — 새로 만들지 않고 --agent {n}=suggested 로 model·effort 만 바꾸세요.",
+        "main_session": "메인 세션",
     },
     "en": {
         "scan_title": "Current Claude Code setup", "files": "Settings files", "missing": "missing", "keys": "values read",
@@ -82,6 +102,16 @@ T = {
         "subagent_sug": "Subagent suggestions", "keep": "keep (no clear role)",
         "max_tip": "max can't be saved in settings; saving xhigh. Use /effort max per session.",
         "fable_credit": "On this plan Fable bills usage credits at API rates, so the alternative was used. Use /model fable if you want it.",
+        "grade": "evidence", "orch_title": "Subagent line-up (model and effort per role)",
+        "cross": "Same-condition cross-vendor comparison (reference, for deciding whether another vendor's tool should take the job)",
+        "cross_none": "no public test measures all three vendors under the same conditions", "budget": "best AA index at <= ${} per task",
+        "missing": "not measured", "existing": "Existing subagents", "use_agent": "to apply: plan ... --agent {n}=suggested",
+        "no_agent": "no subagent for this role yet - to create one: plan ... --create-agent {r}",
+        "codex_title": "Codex guidance (this skill never creates or edits Codex files)",
+        "agy_title": "Antigravity guidance (this skill never creates or edits Antigravity files)",
+        "tool_hint": "Use --tool all to see how to set the same roles in Codex and Antigravity", "new_file": "new file",
+        "exists": "File already exists: {p} - instead of creating it, change model/effort with --agent {n}=suggested.",
+        "main_session": "main session",
     },
 }
 
@@ -391,16 +421,16 @@ def build_reco(args, data):
         ev = (c.get("alt_evidence") or []) + c["evidence"] if swapped else c["evidence"] + (c.get("alt_evidence") or [])
         reco["items"].append({"work": w, "model": model, "effort": effort, "original": {"model": c["model"], "effort": c["effort"]},
                               "alternative": c.get("alternative"), "why": c["why_ko"] if lang == "ko" else c.get("why_en", c["why_ko"]),
-                              "notes": notes, "evidence": evidence_lines(data, ev, lang)})
+                              "strength": c.get("strength"), "notes": notes, "evidence": evidence_lines(data, ev, lang)})
     for r in data["recommendations"]["plan_rules"]:
         if plan in r["plans"]:
             reco["plan_notes"].append(r.get(lang) or r["ko"])
-    main = reco["items"][0] if reco["items"] else None
-    if main and main["work"] == "bulk" and len(reco["items"]) == 1:
-        # bulk work is a subagent profile; keep the main session on the balanced coding default
-        reco["main"] = {"model": "claude-opus-5-5", "effort": "medium", "from": "default"}
-    elif main:
+    # bulk / computer / browser are subagent profiles: they never set the main session model
+    main = next((it for it in reco["items"] if it["work"] not in SUBAGENT_WORKS), None)
+    if main:
         reco["main"] = {"model": main["model"], "effort": main["effort"], "from": main["work"]}
+    elif reco["items"]:
+        reco["main"] = {"model": "claude-opus-5-5", "effort": "medium", "from": "default"}
     return reco
 
 
@@ -421,7 +451,7 @@ def print_reco(reco, data, lang):
     for it in reco["items"]:
         print("- {}: **{} · {}**{}".format(W[it["work"]]["ko" if lang == "ko" else "en"], SHORT[it["model"]], it["effort"],
                                            " ({}: {} · {})".format(t["alt"], SHORT[it["alternative"]["model"]], it["alternative"]["effort"]) if it.get("alternative") and it["alternative"]["model"] != it["model"] else ""))
-        print("  {}: {}".format(t["why"], it["why"]))
+        print("  {}: {}{}".format(t["why"], it["why"], "  [{}: {}]".format(t["grade"], it["strength"]) if it.get("strength") else ""))
         for note in it["notes"]:
             print("  ! " + note)
         for e in it["evidence"]:
@@ -442,12 +472,206 @@ def do_recommend(args):
     return reco
 
 
+# ------------------------------------------------------------------ orchestrate (read-only)
+def roles_table(data):
+    return (data.get("orchestration") or {}).get("roles") or []
+
+
+def find_role(data, key):
+    key = key.strip().lower().replace("-", "_")
+    for r in roles_table(data):
+        if key in (r["role"], r["agent_name"].replace("-", "_")):
+            return r
+    return None
+
+
+def cross_for(data, work):
+    for c in (data.get("cross_vendor") or {}).get("work_types", []):
+        if c["work"] == work:
+            return c
+    return None
+
+
+def status_label(s, lang):
+    return {"가능": "comparable", "부분": "partial", "불가": "not comparable"}.get(s, s) if lang == "en" else s
+
+
+def cross_lines(data, work, lang):
+    """Short, already-sourced lines: who leads under the same conditions (or why nothing is comparable)."""
+    t = T[lang]
+    c = cross_for(data, work)
+    if not c:
+        return []
+    names = data["cross_vendor"]["model_names"]
+    srcs = {s["id"]: s for s in data["sources"]}
+    def nm(v, m):
+        n = names.get(m, m)
+        return n if n.lower().startswith(VENDOR_NAME[v].lower()) else "{} {}".format(VENDOR_NAME[v], n)
+
+    def val(score, unit):
+        if unit == "USD":
+            return "${:,.0f}".format(score)
+        return "{}{}".format(score, {"Elo": " Elo", "index": ""}.get(unit, "%" if unit.startswith("%") else ""))
+
+    out = []
+    for b in c["blocks"]:
+        if b["kind"] == "not_comparable" or not b.get("top"):
+            continue
+        best = " · ".join("{}{} {}".format(nm(v, r["model"]), "" if r["effort"] in ("n/a", "default") else " " + r["effort"], val(r["score"], b["unit"]))
+                          for v, r in sorted(b["best_by_vendor"].items(), key=lambda kv: -kv[1]["score"]))
+        tag = "proxy" if b["kind"] == "proxy" else status_label(b["comparable"], lang)
+        line = "{} [{} · {}]: {}".format(b["name"], b["operator"], tag, best)
+        if b.get("missing"):
+            line += " ({}: {})".format(t["missing"], ", ".join(b["missing"][:4]) + (" …" if len(b["missing"]) > 4 else ""))
+        out.append({"text": line, "url": srcs.get(b["source"], {}).get("url")})
+    for bt in c.get("budget_tops") or []:
+        out.append({"text": "{}: {} {} {} (${}/task)".format(t["budget"].format(bt["cap_usd_per_task"]), nm(bt["vendor"], bt["model"]),
+                                                          bt["effort"], bt["score"], bt["cost_usd_per_task"]),
+                    "url": srcs.get("aa_index", {}).get("url")})
+    if not out:
+        out.append({"text": t["cross_none"] + (" — " + c["gaps_ko"][0] if c.get("gaps_ko") and lang == "ko" else ""), "url": None})
+    return out
+
+
+def build_orchestration(args, data):
+    lang, plan = args.lang, args.plan
+    if not roles_table(data):
+        raise SystemExit("this data file has no orchestration roles")
+    only = [x.strip() for x in (args.roles or "").split(",") if x.strip()]
+    for x in only:
+        if not find_role(data, x):
+            raise SystemExit("unknown role '{}'. choose from: {}".format(x, ", ".join(r["role"] for r in roles_table(data))))
+    wanted = {find_role(data, x)["role"] for x in only}
+    cfg = config_dir(args)
+    project = Path(args.project).resolve() if args.project else Path.cwd()
+    agents = find_agents(cfg, project)
+    sugg = agent_suggestions(agents, data, plan, args.pref, lang)
+    out = {"plan": plan, "preference": args.pref, "tool": args.tool, "as_of": data["as_of"], "roles": [], "blocked": None,
+           "main_session": None, "other_tools": None}
+    if plan == "free":
+        out["blocked"] = next(r for r in data["recommendations"]["plan_rules"] if "free" in r["plans"])[lang]
+    for r in roles_table(data):
+        if wanted and r["role"] not in wanted:
+            continue
+        c = cell(data, r["work"], args.pref)
+        model, effort, notes, swapped = adjust(c, plan, lang)
+        ev = (c.get("alt_evidence") or []) + c["evidence"] if swapped else c["evidence"]
+        matched = [s["agent"]["name"] for s in sugg if s.get("role") == r["work"]]
+        out["roles"].append({
+            "role": r["role"], "label": r[lang] if lang in r else r["ko"], "work": r["work"], "agent_name": r["agent_name"],
+            "model": model, "alias": ALIAS[model], "effort": effort, "strength": c.get("strength"),
+            "why": c["why_ko"] if lang == "ko" else c.get("why_en", c["why_ko"]), "notes": notes,
+            "evidence": evidence_lines(data, ev[:3], lang), "existing_agents": matched,
+            "cross_vendor": cross_lines(data, r["work"], lang), "cross_status": (cross_for(data, r["work"]) or {}).get("status"),
+            "codex": r.get("codex"), "antigravity": r.get("antigravity"),
+            "agent_description": r["agent_description"], "agent_body": r["agent_body"]})
+    out["existing"] = [{"name": s["agent"]["name"], "scope": s["agent"]["scope"], "now": {"model": s["agent"]["model"], "effort": s["agent"]["effort"]},
+                        "role_work": s.get("role"), "suggested": {"model": ALIAS[s["model"]], "effort": s["effort"]} if s.get("role") else None}
+                       for s in sugg]
+    reco_main = cell(data, "feature", args.pref)
+    m, e, _, _ = adjust(reco_main, plan, lang)
+    out["main_session"] = {"model": ALIAS[m], "effort": e, "from": "feature"}
+    if args.tool in ("codex", "antigravity", "all"):
+        ot = data.get("other_tools") or {}
+        out["other_tools"] = {k: ot[k] for k in ("codex", "antigravity") if k in ot and args.tool in (k, "all")}
+    return out
+
+
+def print_orchestration(o, data, lang):
+    t = T[lang]
+    srcs = {s["id"]: s for s in data["sources"]}
+    d, n = data_age(data)
+    print("# {} · plan={} · pref={}".format(t["orch_title"], o["plan"], o["preference"]))
+    print(t["data_age"].format(d=d, n=n))
+    if n > data.get("stale_after_days", 60):
+        print("!! " + t["stale"].format(n=n))
+    if o.get("blocked"):
+        print("!! " + o["blocked"])
+    note = data["orchestration"].get("note_" + lang) or data["orchestration"]["note_ko"]
+    print(note)
+    print("{}: {} · {}".format(t["main_session"], o["main_session"]["model"], o["main_session"]["effort"]))
+    for r in o["roles"]:
+        print("\n## {} ({}) -> {} · {}  [{}: {}]".format(r["label"], r["role"], r["alias"], r["effort"], t["grade"], r["strength"] or "-"))
+        print("  {}: {}".format(t["why"], r["why"]))
+        for note in r["notes"]:
+            print("  ! " + note)
+        for e in r["evidence"]:
+            print("  · {} [{} · {}]".format(e["text"], e["reported_by"], e["url"]))
+        if r["existing_agents"]:
+            for name in r["existing_agents"]:
+                print("  > {}: {}".format(name, t["use_agent"].format(n=name)))
+        else:
+            print("  > " + t["no_agent"].format(r=r["role"]))
+        print("  {} ({}):".format(t["cross"], status_label(r["cross_status"], lang) or "-"))
+        for c in r["cross_vendor"]:
+            print("    - {}{}".format(c["text"], " <{}>".format(c["url"]) if c.get("url") else ""))
+    if o["existing"]:
+        print("\n# " + t["existing"])
+        for s in o["existing"]:
+            sug = "{} · {}".format(s["suggested"]["model"], s["suggested"]["effort"]) if s["suggested"] else t["keep"]
+            print("- [{}] {} (now {}/{}) -> {} [{}]".format(s["scope"], s["name"], s["now"]["model"] or "inherit", s["now"]["effort"] or "-",
+                                                         sug, s["role_work"] or "-"))
+    ot = o.get("other_tools")
+    if not ot:
+        print("\n" + t["tool_hint"])
+        return
+    if "codex" in ot:
+        cx = ot["codex"]
+        print("\n# " + t["codex_title"])
+        print("files: {} · {}".format(cx["files"], srcs.get(cx["source"], {}).get("url")))
+        print(cx["keys_ko"])
+        for nline in cx.get("notes_ko", []):
+            print("! " + nline)
+        print("{}: model = \"{}\" · model_reasoning_effort = \"{}\" (~/.codex/config.toml)".format(t["main_session"], cx["main"]["model"], cx["main"]["effort"]))
+        for r in o["roles"]:
+            c = r.get("codex")
+            if not c:
+                continue
+            print("\n# .codex/agents/{}.toml  [{}: {}]".format(r["agent_name"], t["grade"], c["grade"]))
+            print('name = "{}"'.format(r["agent_name"].replace("-", "_")))
+            print('description = "{}"'.format(r["agent_description"].replace('"', "'")))
+            print('model = "{}"'.format(c["model"]))
+            print('model_reasoning_effort = "{}"'.format(c["effort"]))
+            print('developer_instructions = """{}"""'.format(r["agent_body"]))
+    if "antigravity" in ot:
+        ag = ot["antigravity"]
+        print("\n# " + t["agy_title"])
+        print("files: {} · {}".format(ag["files"], srcs.get(ag["source"], {}).get("url")))
+        print(ag["keys_ko"])
+        for nline in ag.get("notes_ko", []):
+            print("! " + nline)
+        print("{}: {}".format(t["main_session"], ag["main"]["model"]))
+        for r in o["roles"]:
+            a = r.get("antigravity") or {}
+            print("- {} ({}): {}  [{}: {}]".format(r["label"], r["role"], a.get("setting_ko"), t["grade"], a.get("grade")))
+
+
+def do_orchestrate(args):
+    data = load_data(args)
+    o = build_orchestration(args, data)
+    if args.format == "json":
+        print(json.dumps(o, ensure_ascii=False, indent=2))
+    else:
+        print_orchestration(o, data, args.lang)
+    return o
+
+
+def render_agent(role, model, effort, as_of):
+    desc = role["agent_description"].replace("\\", "\\\\").replace('"', '\\"')
+    return ("---\nname: {}\ndescription: \"{}\"\nmodel: {}\neffort: {}\n"
+            "# model/effort suggested by model-advisor from benchmark data as of {}; edit freely\n---\n\n{}\n").format(
+        role["agent_name"], desc, model, effort, as_of, role["agent_body"])
+
+
 # ------------------------------------------------------------------ plan / apply / rollback
 def agent_suggestions(agents, data, plan, pref, lang):
     out = []
     for a in agents:
         text = "{} {}".format(a["name"], a["description"]).lower()
-        role = next((w for w, rx in AGENT_ROLES if re.search(rx, text)), None)
+        own = find_role(data, a["name"]) if roles_table(data) else None
+        role = own["work"] if own else next((w for w, rx in AGENT_ROLES if re.search(rx, text)), None)
+        if role and not any(c["work"] == role for c in data["recommendations"]["matrix"]):
+            role = None
         if not role:
             out.append({"agent": a, "role": None})
             continue
@@ -508,6 +732,29 @@ def do_plan(args):
         for key, new in (("model", model), ("effort", effort)):
             if new and a.get(key) != new:
                 changes.append({"file": a["file"], "kind": "frontmatter", "key": key, "before": a.get(key), "after": new})
+    # new role subagents: only the roles the user named with --create-agent ROLE[=model:effort]
+    agent_dir = (cfg / "agents") if args.agent_scope == "user" else (project / ".claude" / "agents")
+    for spec in args.create_agent or []:
+        rid, _, val = spec.partition("=")
+        role = find_role(data, rid) if roles_table(data) else None
+        if not role:
+            raise SystemExit("unknown role '{}'. choose from: {}".format(rid, ", ".join(r["role"] for r in roles_table(data))))
+        if val:
+            model, _, effort = val.partition(":")
+        else:
+            c = cell(data, role["work"], args.pref)
+            m, effort, notes, _ = adjust(c, args.plan, lang)
+            model = ALIAS[m]
+            tips.extend(notes)
+        if model not in set(ALIAS.values()) | set(ALIAS) | {"inherit"}:
+            raise SystemExit("bad model for {}: {}".format(rid, model))
+        if effort not in EFFORTS:
+            raise SystemExit("bad effort for {}: {}".format(rid, effort))
+        path = agent_dir / (role["agent_name"] + ".md")
+        if path.exists() or any(a["name"] == role["agent_name"] for a in agents):
+            raise SystemExit(t["exists"].format(p=path if path.exists() else role["agent_name"], n=role["agent_name"]))
+        changes.append({"file": str(path), "kind": "create", "key": "(" + t["new_file"] + ")", "before": None,
+                        "after": "model: {} · effort: {}".format(model, effort), "content": render_agent(role, model, effort, data["as_of"])})
     plan = {"version": 1, "created": _dt.datetime.now().isoformat(timespec="seconds"), "config_dir": str(cfg),
             "inputs": {"plan": args.plan, "work": reco["works"], "pref": args.pref}, "changes": changes, "tips": sorted(set(tips)),
             "base_hashes": {f: sha(Path(f)) for f in sorted({c["file"] for c in changes})}}
@@ -517,7 +764,10 @@ def do_plan(args):
     if not changes:
         print(t["nochange"])
     for c in changes:
-        print("- {} :: {}: {} -> {}".format(c["file"], c["key"], json.dumps(c["before"]), json.dumps(c["after"])))
+        print("- {} :: {}: {} -> {}".format(c["file"], c["key"], json.dumps(c["before"]), json.dumps(c["after"], ensure_ascii=False)))
+        if c["kind"] == "create":
+            for line in c["content"].rstrip("\n").split("\n"):
+                print("    + " + line)
     for tip in plan["tips"]:
         print("! " + tip)
     print("\n# " + t["subagent_sug"])
@@ -612,6 +862,10 @@ def do_apply(args):
                 for c in chs:
                     set_path(obj, c["key"], c["after"])
                 atomic_write(p, json.dumps(obj, ensure_ascii=False, indent=detect_indent(txt)) + "\n")
+            elif chs[0]["kind"] == "create":
+                if p.exists():
+                    raise SystemExit("ERROR: {} appeared after the plan was made. Nothing was changed.".format(p))
+                atomic_write(p, chs[0]["content"])
             else:
                 text = p.read_text(encoding="utf-8")
                 atomic_write(p, set_frontmatter(text, {c["key"]: c["after"] for c in chs}))
@@ -737,9 +991,20 @@ def do_check_data(args):
     d, n = data_age(data)
     ids = {m["id"] for m in data["measurements"]}
     bad = [e for r in data["recommendations"]["matrix"] for e in r["evidence"] + r.get("alt_evidence", []) if e not in ids]
-    print("as_of={} age_days={} stale_after={} measurements={} matrix_cells={} missing_evidence={}".format(
-        d, n, data.get("stale_after_days"), len(ids), len(data["recommendations"]["matrix"]), len(bad)))
-    if bad or n > data.get("stale_after_days", 60):
+    works = {w["id"] for w in data["recommendations"]["work_types"]}
+    cells = {(c["work"], c["preference"]) for c in data["recommendations"]["matrix"]}
+    holes = ["{}/{}".format(w, p) for w in sorted(works) for p in ("cost", "balanced", "accuracy") if (w, p) not in cells]
+    srcs = {s["id"] for s in data["sources"]}
+    roles = roles_table(data)
+    bad_roles = [r["role"] for r in roles if r["work"] not in works]
+    bad_src = sorted({c["source"] for c in data["conditions"] if c.get("source") and c["source"] not in srcs}
+                     | {b["source"] for cv in (data.get("cross_vendor") or {}).get("work_types", []) for b in cv["blocks"] if b["source"] not in srcs})
+    print("as_of={} age_days={} stale_after={} measurements={} matrix_cells={} missing_evidence={} matrix_holes={} roles={} bad_roles={} missing_sources={}".format(
+        d, n, data.get("stale_after_days"), len(ids), len(data["recommendations"]["matrix"]), len(bad), len(holes), len(roles),
+        len(bad_roles), len(bad_src)))
+    for x in bad + holes + bad_roles + bad_src:
+        print("  ! " + x)
+    if bad or holes or bad_roles or bad_src or n > data.get("stale_after_days", 60):
         sys.exit(2)
 
 
@@ -755,22 +1020,32 @@ def main(argv=None):
     for name in ("recommend", "plan"):
         r = sp.add_parser(name)
         r.add_argument("--plan", required=True, choices=PLANS)
-        r.add_argument("--work", required=True, help="comma list, first = primary: quick,feature,bugfix,longrun,review,knowledge,bulk")
+        r.add_argument("--work", required=True, help="comma list, first = primary: quick,feature,bugfix,longrun,review,knowledge,bulk,"
+                                                     "computer,browser,video_code,vision,science")
         r.add_argument("--pref", required=True, choices=["cost", "balanced", "accuracy"])
         r.add_argument("--format", choices=["text", "json"], default="text")
         r.add_argument("--project")
         if name == "plan":
             r.add_argument("--agent", action="append", help="NAME=suggested or NAME=model:effort (repeatable)")
+            r.add_argument("--create-agent", action="append", help="ROLE or ROLE=model:effort - create a new role subagent file (repeatable)")
+            r.add_argument("--agent-scope", choices=["user", "project"], default="user", help="where --create-agent writes (default: user)")
             r.add_argument("--only-main", action="store_true", help="only set the main model and its effort")
             r.add_argument("--keep-model", action="store_true", help="do not change the `model` key")
             r.add_argument("--out", help="where to save the plan JSON")
+    o = sp.add_parser("orchestrate")
+    o.add_argument("--plan", required=True, choices=PLANS)
+    o.add_argument("--pref", choices=["cost", "balanced", "accuracy"], default="balanced")
+    o.add_argument("--roles", help="comma list of roles (default: all)")
+    o.add_argument("--tool", choices=TOOLS, default="claude", help="also print Codex / Antigravity guidance (never written)")
+    o.add_argument("--format", choices=["text", "json"], default="text")
+    o.add_argument("--project")
     a = sp.add_parser("apply"); a.add_argument("--plan-file", required=True); a.add_argument("--confirm", required=True)
     sp.add_parser("backups")
     rb = sp.add_parser("rollback"); rb.add_argument("--backup"); rb.add_argument("--force", action="store_true")
     u = sp.add_parser("usage"); u.add_argument("--i-consent", action="store_true"); u.add_argument("--days", type=int, default=30); u.add_argument("--format", choices=["text", "json"], default="text")
     sp.add_parser("check-data")
     args = ap.parse_args(argv)
-    {"scan": do_scan, "recommend": do_recommend, "plan": do_plan, "apply": do_apply, "backups": do_backups,
+    {"scan": do_scan, "recommend": do_recommend, "orchestrate": do_orchestrate, "plan": do_plan, "apply": do_apply, "backups": do_backups,
      "rollback": do_rollback, "usage": do_usage, "check-data": do_check_data}[args.cmd](args)
 
 

@@ -196,7 +196,106 @@ class AdvisorTest(unittest.TestCase):
 
     def test_check_data(self):
         p = self.run_cli("check-data", ok=False)
-        self.assertIn("missing_evidence=0", p.stdout)
+        for key in ("missing_evidence=0", "matrix_holes=0", "bad_roles=0", "missing_sources=0"):
+            self.assertIn(key, p.stdout)
+
+    def test_data_has_no_local_paths(self):
+        text = (SCRIPT.parent.parent / "data" / "data.json").read_text(encoding="utf-8")
+        for bad in ("/Users/", "/home/", "C:\\\\Users", "~/.cache", '"local":'):
+            self.assertNotIn(bad, text)
+
+    # -------------------------------------------------------------- orchestration (subagent line-up)
+    def orch(self, *extra):
+        return json.loads(self.run_cli("orchestrate", "--format", "json", "--project", str(self.work), *extra).stdout)
+
+    def test_new_work_types_recommend(self):
+        r = json.loads(self.run_cli("recommend", "--plan", "max", "--work", "computer,video_code,science", "--pref", "accuracy",
+                                    "--format", "json").stdout)
+        got = {it["work"]: (it["model"], it["effort"]) for it in r["items"]}
+        self.assertEqual(got["computer"], ("claude-sonnet-5-5", "xhigh"))
+        self.assertEqual(got["video_code"], ("claude-opus-5-5", "max"))
+        self.assertEqual(got["science"], ("claude-fable-5-2", "max"))
+        self.assertEqual(r["main"]["from"], "video_code")  # computer use is a subagent profile, never the main session
+        for it in r["items"]:
+            self.assertIn(it["strength"], ("상", "중", "하"))
+            self.assertTrue(it["evidence"] and all(e["url"].startswith("https://") for e in it["evidence"]))
+
+    def test_orchestrate_roles_grades_and_cross_vendor(self):
+        o = self.orch("--plan", "max", "--pref", "balanced")
+        roles = {r["role"]: r for r in o["roles"]}
+        self.assertEqual(len(roles), 11)
+        self.assertEqual((roles["computer_operator"]["alias"], roles["computer_operator"]["effort"]), ("haiku", "max"))
+        self.assertEqual((roles["video_maker"]["alias"], roles["video_maker"]["effort"]), ("sonnet", "max"))
+        self.assertEqual((roles["reviewer"]["alias"], roles["reviewer"]["effort"]), ("opus", "high"))
+        self.assertEqual(roles["reviewer"]["cross_status"], "불가")  # no public test compares review across vendors
+        self.assertEqual(roles["browser_checker"]["cross_status"], "불가")
+        self.assertIn(roles["doc_writer"]["cross_status"], ("가능", "부분"))
+        for r in roles.values():
+            self.assertIn(r["strength"], ("상", "중", "하"))
+            self.assertTrue(r["cross_vendor"])
+        self.assertIn("reviewer", roles["reviewer"]["existing_agents"])  # the fake agents from setUp are matched to roles
+        self.assertIn("explorer", roles["explorer"]["existing_agents"])
+        self.assertIsNone(o["other_tools"])
+
+    def test_orchestrate_pro_plan_swaps_fable(self):
+        o = self.orch("--plan", "pro", "--pref", "balanced", "--roles", "visual_checker,analyst")
+        roles = {r["role"]: r for r in o["roles"]}
+        self.assertEqual((roles["visual_checker"]["alias"], roles["visual_checker"]["effort"]), ("opus", "medium"))
+        self.assertEqual((roles["analyst"]["alias"], roles["analyst"]["effort"]), ("opus", "xhigh"))
+        self.assertTrue(roles["analyst"]["notes"])
+        self.assertTrue(all("opus-5-5" in e["id"] for e in roles["analyst"]["evidence"]))  # evidence follows the swapped model
+        o = self.orch("--plan", "max", "--pref", "balanced", "--roles", "analyst")
+        self.assertEqual(o["roles"][0]["alias"], "fable")
+        self.run_cli("orchestrate", "--plan", "max", "--roles", "nope", ok=False)
+
+    def test_other_tools_guidance_is_print_only(self):
+        before = sorted(str(p) for p in Path(self.tmp.name).rglob("*"))
+        out = self.run_cli("orchestrate", "--plan", "max", "--tool", "all", "--project", str(self.work)).stdout
+        self.assertIn('model_reasoning_effort = "', out)
+        self.assertIn("model: pro", out)  # Antigravity custom subagents take a tier, not a model name
+        self.assertEqual(sorted(str(p) for p in Path(self.tmp.name).rglob("*")), before)
+        self.assertFalse((self.home / ".codex").exists())
+        self.assertFalse((self.work / ".agents").exists())
+
+    def test_create_agent_apply_and_rollback(self):
+        original = sha(self.settings)
+        out, pid, path = self.plan("--create-agent", "computer_operator", "--only-main")
+        target = self.cfg / "agents" / "computer-operator.md"
+        self.assertIn(str(target), out)
+        self.assertFalse(target.exists())  # plan never writes
+        self.run_cli("apply", "--plan-file", path, "--confirm", pid)
+        text = target.read_text()
+        self.assertTrue(text.startswith("---\nname: computer-operator\n"))
+        self.assertIn("model: haiku", text)
+        self.assertIn("effort: max", text)  # max is accepted in subagent frontmatter (not in settings files)
+        o = self.orch("--plan", "max", "--roles", "computer_operator")
+        self.assertIn("computer-operator", o["roles"][0]["existing_agents"])
+        self.run_cli("rollback")
+        self.assertFalse(target.exists())
+        self.assertEqual(sha(self.settings), original)
+
+    def test_create_agent_refuses_existing_and_project_scope(self):
+        before = sha(self.cfg / "agents" / "reviewer.md")
+        p = self.run_cli("plan", "--plan", "max", "--work", "feature", "--pref", "balanced", "--project", str(self.work),
+                         "--create-agent", "reviewer", ok=False)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("--agent reviewer=suggested", p.stdout + p.stderr)
+        self.assertEqual(sha(self.cfg / "agents" / "reviewer.md"), before)
+        out, pid, path = self.plan("--create-agent", "analyst=opus:high", "--agent-scope", "project", "--only-main")
+        self.run_cli("apply", "--plan-file", path, "--confirm", pid)
+        f = self.work / ".claude" / "agents" / "analyst.md"
+        self.assertIn("model: opus", f.read_text())
+        self.assertIn("effort: high", f.read_text())
+        self.run_cli("rollback")
+        self.assertFalse(f.exists())
+
+    def test_role_regex_for_user_agents(self):
+        (self.cfg / "agents" / "ui-tester.md").write_text("---\nname: ui-tester\ndescription: Checks the web app in a browser with Playwright\n---\nx\n")
+        (self.cfg / "agents" / "frame-reader.md").write_text("---\nname: frame-reader\ndescription: Reads screenshots and video frames\n---\nx\n")
+        ex = {e["name"]: e["role_work"] for e in self.orch("--plan", "max")["existing"]}
+        self.assertEqual(ex["ui-tester"], "browser")
+        self.assertEqual(ex["frame-reader"], "vision")
+        self.assertEqual(ex["explorer"], "bulk")
 
 
 if __name__ == "__main__":

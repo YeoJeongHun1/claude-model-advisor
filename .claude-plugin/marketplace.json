@@ -8,7 +8,7 @@
     {
       "name": "model-advisor",
       "source": "./plugins/model-advisor",
-      "description": "Recommend and safely apply Claude Code model + effort settings (consent, backup, rollback)"
+      "description": "Recommend and safely apply Claude Code model + effort settings and per-role subagent models (consent, backup, rollback)"
     }
   ]
 }

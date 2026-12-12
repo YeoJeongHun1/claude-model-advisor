@@ -3,8 +3,8 @@
  "dataset": "claude-code-model-effort-guide",
  "as_of": "2026-12-12",
  "stale_after_days": 60,
- "scope_ko": "Claude Code 에서 고를 수 있는 대표 모델 4종(Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5)",
- "extension_note": "vendors[] 에 openai·google 을 같은 구조로 추가하면 다음 편(Gemini·GPT)으로 확장된다. 측정값은 condition 단위로만 비교한다.",
+ "scope_ko": "Claude Code 에서 고를 수 있는 대표 모델 4종(Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5) + 작업 유형별 서브에이전트 배치(오케스트레이션) · 같은 조건 회사 간 비교(GPT · Gemini, 참고)",
+ "extension_note": "cross_vendor 는 Claude · GPT · Gemini 통합 데이터의 요약(같은 운영처 · 같은 판 · 같은 날 값만 비교). 측정값은 condition 단위로만 비교한다.",
  "rules": [
   "같은 condition 의 측정값만 한 그래프에 그린다.",
   "공개되지 않은 값은 score=null, status='비공개'.",
@@ -780,6 +780,76 @@
      "quote": "Its 132 research tasks across 22 domains are graded against expert-derived binary rubrics."
     }
    ]
+  },
+  {
+   "id": "hle_diamond",
+   "name": "HLE Diamond",
+   "operator": "Artificial Analysis",
+   "measures_ko": "전문가 수준 학술 문제(HLE 선별판) 정답률.",
+   "measures_en": "Expert-level academic questions (HLE Diamond subset).",
+   "metric": "% correct",
+   "higher_is_better": true,
+   "evidence": []
+  },
+  {
+   "id": "tb_science",
+   "name": "Terminal-Bench-Science 0.1 (AA)",
+   "operator": "Artificial Analysis",
+   "measures_ko": "터미널에서 과학 연구 작업 흐름을 수행하는지.",
+   "measures_en": "Scientific research workflows in a terminal.",
+   "metric": "% tasks",
+   "higher_is_better": true,
+   "evidence": []
+  },
+  {
+   "id": "frontierphysics",
+   "name": "FrontierPhysics",
+   "operator": "Artificial Analysis",
+   "measures_ko": "물리 연구 과제를 에이전트로 수행(결과 파일·원고).",
+   "measures_en": "Agentic physics research tasks (outputs and write-up).",
+   "metric": "% score",
+   "higher_is_better": true,
+   "evidence": []
+  },
+  {
+   "id": "mka",
+   "name": "MKA (Multimodal Knowledge Agent)",
+   "operator": "Artificial Analysis",
+   "measures_ko": "이미지·문서·영상 등 여러 형식 자료를 읽고 답하는 에이전트 과제.",
+   "measures_en": "Agent tasks over images, documents and video.",
+   "metric": "% score",
+   "higher_is_better": true,
+   "evidence": []
+  },
+  {
+   "id": "mmmu_pro",
+   "name": "MMMU-Pro",
+   "operator": "Artificial Analysis",
+   "measures_ko": "그림·스크린샷 속 문제를 푸는 시각 추론.",
+   "measures_en": "Visual reasoning over figures and screenshots.",
+   "metric": "% correct",
+   "higher_is_better": true,
+   "evidence": []
+  },
+  {
+   "id": "code2video",
+   "name": "Code2Video-AA",
+   "operator": "Artificial Analysis",
+   "measures_ko": "디자인 브리프 -> HTML+GSAP 코드로 짧은 영상 -> 렌더 결과 쌍대 비교 Elo.",
+   "measures_en": "Design brief -> short video built in HTML+GSAP code -> rendered outputs compared pairwise (Elo).",
+   "metric": "Elo",
+   "higher_is_better": true,
+   "evidence": []
+  },
+  {
+   "id": "aa_3d",
+   "name": "AA-3D v1.0",
+   "operator": "Artificial Analysis",
+   "measures_ko": "글 브리프 -> three.js 인터랙티브 3D 장면 · 사람 눈가림 비교 Elo.",
+   "measures_en": "Text brief -> interactive three.js scene, blind human comparison (Elo).",
+   "metric": "Elo",
+   "higher_is_better": true,
+   "evidence": []
   }
  ],
  "conditions": [
@@ -1069,6 +1139,69 @@
    "reported_by": "vendor",
    "cost_basis": null,
    "note_ko": "각 발표문 표의 대표값(대개 최고 effort). 발표 시점·세트가 달라 표로만 보고 그래프로 섞지 않는다."
+  },
+  {
+   "id": "aa_hled",
+   "benchmark": "hle_diamond",
+   "source": "aa_hled",
+   "reported_by": "operator",
+   "cost_basis": null,
+   "note_ko": "Artificial Analysis 모델 리더보드 같은 날 스냅샷. 세 회사 모델을 같은 방법으로 잰 값(아래 cross_vendor 참고).",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "aa_tbsci",
+   "benchmark": "tb_science",
+   "source": "aa_tbsci",
+   "reported_by": "operator",
+   "cost_basis": null,
+   "note_ko": "Artificial Analysis 모델 리더보드 같은 날 스냅샷. 세 회사 모델을 같은 방법으로 잰 값(아래 cross_vendor 참고).",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "aa_fphys",
+   "benchmark": "frontierphysics",
+   "source": "aa_fphys",
+   "reported_by": "operator",
+   "cost_basis": null,
+   "note_ko": "Artificial Analysis 모델 리더보드 같은 날 스냅샷. 세 회사 모델을 같은 방법으로 잰 값(아래 cross_vendor 참고).",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "aa_mka",
+   "benchmark": "mka",
+   "source": "aa_mka",
+   "reported_by": "operator",
+   "cost_basis": null,
+   "note_ko": "Artificial Analysis 모델 리더보드 같은 날 스냅샷. 세 회사 모델을 같은 방법으로 잰 값(아래 cross_vendor 참고).",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "aa_mmmu",
+   "benchmark": "mmmu_pro",
+   "source": "aa_mmmu",
+   "reported_by": "operator",
+   "cost_basis": null,
+   "note_ko": "Artificial Analysis 모델 리더보드 같은 날 스냅샷. 세 회사 모델을 같은 방법으로 잰 값(아래 cross_vendor 참고).",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "aa_c2v",
+   "benchmark": "code2video",
+   "source": "aa_code2video",
+   "reported_by": "operator",
+   "cost_basis": "AA eval cost for the whole run (USD)",
+   "note_ko": "Artificial Analysis 모델 리더보드 같은 날 스냅샷. 세 회사 모델을 같은 방법으로 잰 값(아래 cross_vendor 참고).",
+   "snapshot": "2026-12-12"
+  },
+  {
+   "id": "aa_3d",
+   "benchmark": "aa_3d",
+   "source": "aa_3d",
+   "reported_by": "operator",
+   "cost_basis": "AA eval cost for the whole run (USD)",
+   "note_ko": "Artificial Analysis 모델 리더보드 같은 날 스냅샷. 세 회사 모델을 같은 방법으로 잰 값(아래 cross_vendor 참고).",
+   "snapshot": "2026-12-12"
   }
  ],
  "measurements": [
@@ -4255,6 +4388,493 @@
    "score": null,
    "unit": "%",
    "status": "비공개(발표문에 없음)"
+  },
+  {
+   "id": "aa_hled:fable-5-2:max",
+   "condition": "aa_hled",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 80.2,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:fable-5-2:xhigh",
+   "condition": "aa_hled",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 75.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:fable-5-2:high",
+   "condition": "aa_hled",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 73.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:opus-5-5:max",
+   "condition": "aa_hled",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 67.9,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:fable-5-2:medium",
+   "condition": "aa_hled",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 66.3,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:opus-5-5:xhigh",
+   "condition": "aa_hled",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 64.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:fable-5-2:low",
+   "condition": "aa_hled",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 60.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:opus-5-5:high",
+   "condition": "aa_hled",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 55.6,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:sonnet-5-5:max",
+   "condition": "aa_hled",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 53.3,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:opus-5-5:medium",
+   "condition": "aa_hled",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 51.4,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:sonnet-5-5:xhigh",
+   "condition": "aa_hled",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 44.1,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:opus-5-5:low",
+   "condition": "aa_hled",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 41.7,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:sonnet-5-5:high",
+   "condition": "aa_hled",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 33.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:haiku-5-5:max",
+   "condition": "aa_hled",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 29.6,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:haiku-5-5:xhigh",
+   "condition": "aa_hled",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 28.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:sonnet-5-5:medium",
+   "condition": "aa_hled",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 23.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:haiku-5-5:high",
+   "condition": "aa_hled",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 23.7,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:sonnet-5-5:low",
+   "condition": "aa_hled",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 20.6,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:haiku-5-5:medium",
+   "condition": "aa_hled",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 16.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_hled:haiku-5-5:low",
+   "condition": "aa_hled",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 14.1,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:fable-5-2:max",
+   "condition": "aa_tbsci",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 73.3,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:fable-5-2:high",
+   "condition": "aa_tbsci",
+   "model": "claude-fable-5-2",
+   "effort": "high",
+   "score": 70.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:fable-5-2:xhigh",
+   "condition": "aa_tbsci",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "score": 67.6,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:opus-5-5:xhigh",
+   "condition": "aa_tbsci",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 61.9,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:fable-5-2:medium",
+   "condition": "aa_tbsci",
+   "model": "claude-fable-5-2",
+   "effort": "medium",
+   "score": 60.5,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:opus-5-5:max",
+   "condition": "aa_tbsci",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 59.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:fable-5-2:low",
+   "condition": "aa_tbsci",
+   "model": "claude-fable-5-2",
+   "effort": "low",
+   "score": 53.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:sonnet-5-5:max",
+   "condition": "aa_tbsci",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 53.3,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:sonnet-5-5:xhigh",
+   "condition": "aa_tbsci",
+   "model": "claude-sonnet-5-5",
+   "effort": "xhigh",
+   "score": 52.4,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:opus-5-5:high",
+   "condition": "aa_tbsci",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 49.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:opus-5-5:medium",
+   "condition": "aa_tbsci",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 43.3,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:sonnet-5-5:high",
+   "condition": "aa_tbsci",
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "score": 34.3,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:opus-5-5:low",
+   "condition": "aa_tbsci",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 24.3,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:haiku-5-5:max",
+   "condition": "aa_tbsci",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 20.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:haiku-5-5:xhigh",
+   "condition": "aa_tbsci",
+   "model": "claude-haiku-5-5",
+   "effort": "xhigh",
+   "score": 18.1,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:sonnet-5-5:medium",
+   "condition": "aa_tbsci",
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "score": 16.2,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:sonnet-5-5:low",
+   "condition": "aa_tbsci",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "score": 10.5,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:haiku-5-5:high",
+   "condition": "aa_tbsci",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "score": 10.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:haiku-5-5:medium",
+   "condition": "aa_tbsci",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "score": 7.1,
+   "unit": "%"
+  },
+  {
+   "id": "aa_tbsci:haiku-5-5:low",
+   "condition": "aa_tbsci",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "score": 1.9,
+   "unit": "%"
+  },
+  {
+   "id": "aa_fphys:fable-5-2:max",
+   "condition": "aa_fphys",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 32.9,
+   "unit": "%"
+  },
+  {
+   "id": "aa_fphys:opus-5-5:max",
+   "condition": "aa_fphys",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 23.9,
+   "unit": "%"
+  },
+  {
+   "id": "aa_fphys:sonnet-5-5:max",
+   "condition": "aa_fphys",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 23.4,
+   "unit": "%"
+  },
+  {
+   "id": "aa_fphys:haiku-5-5:max",
+   "condition": "aa_fphys",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 5.9,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mka:fable-5-2:max",
+   "condition": "aa_mka",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 56.6,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mka:opus-5-5:max",
+   "condition": "aa_mka",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 53.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mka:sonnet-5-5:max",
+   "condition": "aa_mka",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 52.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mka:haiku-5-5:max",
+   "condition": "aa_mka",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 41.0,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mmmu:opus-5-5:max",
+   "condition": "aa_mmmu",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 87.7,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mmmu:opus-5-5:xhigh",
+   "condition": "aa_mmmu",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "score": 86.6,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mmmu:opus-5-5:high",
+   "condition": "aa_mmmu",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "score": 85.8,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mmmu:opus-5-5:medium",
+   "condition": "aa_mmmu",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "score": 85.7,
+   "unit": "%"
+  },
+  {
+   "id": "aa_mmmu:opus-5-5:low",
+   "condition": "aa_mmmu",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "score": 84.7,
+   "unit": "%"
+  },
+  {
+   "id": "aa_c2v:opus-5-5:max",
+   "condition": "aa_c2v",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 1536,
+   "unit": "elo",
+   "cost_usd_per_run": 350.9
+  },
+  {
+   "id": "aa_c2v:sonnet-5-5:max",
+   "condition": "aa_c2v",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 1443,
+   "unit": "elo",
+   "cost_usd_per_run": 203.0
+  },
+  {
+   "id": "aa_c2v:haiku-5-5:max",
+   "condition": "aa_c2v",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 1192,
+   "unit": "elo",
+   "cost_usd_per_run": 9.4
+  },
+  {
+   "id": "aa_3d:fable-5-2:max",
+   "condition": "aa_3d",
+   "model": "claude-fable-5-2",
+   "effort": "max",
+   "score": 1271,
+   "unit": "elo",
+   "cost_usd_per_run": 1548.8
+  },
+  {
+   "id": "aa_3d:sonnet-5-5:max",
+   "condition": "aa_3d",
+   "model": "claude-sonnet-5-5",
+   "effort": "max",
+   "score": 1204,
+   "unit": "elo",
+   "cost_usd_per_run": 804.8
+  },
+  {
+   "id": "aa_3d:opus-5-5:max",
+   "condition": "aa_3d",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "score": 1202,
+   "unit": "elo",
+   "cost_usd_per_run": 1127.4
+  },
+  {
+   "id": "aa_3d:haiku-5-5:max",
+   "condition": "aa_3d",
+   "model": "claude-haiku-5-5",
+   "effort": "max",
+   "score": 998,
+   "unit": "elo",
+   "cost_usd_per_run": 121.4
   }
  ],
  "recommendations": {
@@ -4293,6 +4913,31 @@
     "id": "bulk",
     "ko": "대량 반복·서브에이전트(검색·요약·분류)",
     "en": "Bulk/repetitive work, subagents (search, summarise, classify)"
+   },
+   {
+    "id": "computer",
+    "ko": "컴퓨터 유즈(데스크톱 앱 조작)",
+    "en": "Computer use (operating desktop apps)"
+   },
+   {
+    "id": "browser",
+    "ko": "브라우저 유즈(웹 확인·테스트)",
+    "en": "Browser use (checking and testing web pages)"
+   },
+   {
+    "id": "video_code",
+    "ko": "코드로 영상·애니메이션 만들기",
+    "en": "Video and animation made with code"
+   },
+   {
+    "id": "vision",
+    "ko": "이미지·영상 프레임·차트 읽기(검수)",
+    "en": "Reading images, video frames and charts (visual checks)"
+   },
+   {
+    "id": "science",
+    "ko": "수학·과학·데이터 분석",
+    "en": "Math, science and data analysis"
    }
   ],
   "preferences": [
@@ -4324,7 +4969,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "결과를 바로 검토하는 짧은 일은 low 가 공식 권장. Sonnet low 는 AA 지수 25.6, 과제당 $0.51.",
-    "why_en": "Docs recommend low for quick exchanges you review. Sonnet low: AA index 25.6 at $0.51/task."
+    "why_en": "Docs recommend low for quick exchanges you review. Sonnet low: AA index 25.6 at $0.51/task.",
+    "strength": "중"
    },
    {
     "work": "quick",
@@ -4337,7 +4983,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "Claude Code 기본 effort(medium). AA 지수 30.9, 과제당 $0.78.",
-    "why_en": "Claude Code default effort (medium). AA index 30.9 at $0.78/task."
+    "why_en": "Claude Code default effort (medium). AA index 30.9 at $0.78/task.",
+    "strength": "중"
    },
    {
     "work": "quick",
@@ -4352,7 +4999,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "Opus low(AA 34.8, $0.98)가 Sonnet medium(30.9, $0.78)보다 높다. TB 4.0 도 38.5% 대 28.8%.",
-    "why_en": "Opus low (AA 34.8, $0.98) beats Sonnet medium (30.9, $0.78); TB 4.0 38.5% vs 28.8%."
+    "why_en": "Opus low (AA 34.8, $0.98) beats Sonnet medium (30.9, $0.78); TB 4.0 38.5% vs 28.8%.",
+    "strength": "중"
    },
    {
     "work": "feature",
@@ -4372,7 +5020,8 @@
      "docs_swepro_478_solved:opus-5-5:low"
     ],
     "why_ko": "SWE-bench Pro 부분집합: Sonnet high 87.6%($0.11/해결) ≈ Opus low 87.4%($0.12). Sonnet 을 medium 으로 낮추면 약 7점 손해.",
-    "why_en": "SWE-bench Pro subset: Sonnet high 87.6% ($0.11/solved) ~ Opus low 87.4% ($0.12). Sonnet at medium loses ~7 pts."
+    "why_en": "SWE-bench Pro subset: Sonnet high 87.6% ($0.11/solved) ~ Opus low 87.4% ($0.12). Sonnet at medium loses ~7 pts.",
+    "strength": "중"
    },
    {
     "work": "feature",
@@ -4386,7 +5035,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "Opus 5.5 기본값. 92.8%, 과제당 $0.21. 공식 문서도 '범위가 분명한 일상 개발엔 medium'.",
-    "why_en": "Opus 5.5 default: 92.8% at $0.21/task; docs: medium fits clearly scoped day-to-day work."
+    "why_en": "Opus 5.5 default: 92.8% at $0.21/task; docs: medium fits clearly scoped day-to-day work.",
+    "strength": "중"
    },
    {
     "work": "feature",
@@ -4400,7 +5050,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "high 는 95.3%($0.29) — medium 보다 2.5점 높고 비용 약 1.4배.",
-    "why_en": "high: 95.3% ($0.29) - +2.5 pts over medium for ~1.4x cost."
+    "why_en": "high: 95.3% ($0.29) - +2.5 pts over medium for ~1.4x cost.",
+    "strength": "중"
    },
    {
     "work": "bugfix",
@@ -4414,7 +5065,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "low 로 먼저 시도하고 실패한 것만 /effort high 로 재시도: 약 97%, 과제당 약 $0.17(전부 high 는 95.3%, $0.29). 테스트처럼 실패를 알아챌 신호가 있을 때만.",
-    "why_en": "Run low first, re-run failures at high: ~97% at ~$0.17/task vs all-high 95.3% at $0.29. Needs a failure signal (tests)."
+    "why_en": "Run low first, re-run failures at high: ~97% at ~$0.17/task vs all-high 95.3% at $0.29. Needs a failure signal (tests).",
+    "strength": "중"
    },
    {
     "work": "bugfix",
@@ -4427,7 +5079,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "공식 문서: 'high 는 기존 코드의 버그 수정처럼 검증이 중요한 일'. 95.3%, $0.29.",
-    "why_en": "Docs: high is for work where verification matters, e.g. fixing a bug in an existing codebase. 95.3%, $0.29."
+    "why_en": "Docs: high is for work where verification matters, e.g. fixing a bug in an existing codebase. 95.3%, $0.29.",
+    "strength": "중"
    },
    {
     "work": "bugfix",
@@ -4447,7 +5100,8 @@
      "docs_swepro_463_solved:opus-5-5:xhigh"
     ],
     "why_ko": "xhigh 96.7%($0.74, high 의 2.5배 비용). 원인을 전혀 모르는 문제는 Fable 5.2 high 도 후보.",
-    "why_en": "xhigh 96.7% ($0.74, 2.5x high). For root causes nobody understands, Fable 5.2 high is the alternative."
+    "why_en": "xhigh 96.7% ($0.74, 2.5x high). For root causes nobody understands, Fable 5.2 high is the alternative.",
+    "strength": "중"
    },
    {
     "work": "longrun",
@@ -4461,7 +5115,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "긴 에이전트 작업(TB 4.0)에서 Opus medium 57.6%($2.94) ≫ Sonnet medium 28.8%. 싼 모델이 오히려 비싸지는 구간.",
-    "why_en": "Long agentic runs (TB 4.0): Opus medium 57.6% ($2.94) vs Sonnet medium 28.8% - the cheap model gets expensive here."
+    "why_en": "Long agentic runs (TB 4.0): Opus medium 57.6% ($2.94) vs Sonnet medium 28.8% - the cheap model gets expensive here.",
+    "strength": "중"
    },
    {
     "work": "longrun",
@@ -4476,7 +5131,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "공식 문서: xhigh 는 30분 넘는 장시간 작업용. FrontierCode 2.0 에서 high 34.5% → xhigh 43.4%.",
-    "why_en": "Docs: xhigh is for runs over 30 minutes. FrontierCode 2.0: high 34.5% -> xhigh 43.4%."
+    "why_en": "Docs: xhigh is for runs over 30 minutes. FrontierCode 2.0: high 34.5% -> xhigh 43.4%.",
+    "strength": "중"
    },
    {
     "work": "longrun",
@@ -4497,7 +5153,8 @@
      "anth_tb40:opus-5-5:xhigh"
     ],
     "why_ko": "Fable 5.2 high 45.3%($6.72) ≈ Opus max 45.5%($12.82)를 절반 비용에. xhigh 49.1% 최고. Fable 은 high 부터 시작이 공식 권장.",
-    "why_en": "Fable 5.2 high 45.3% ($6.72) ~ Opus max 45.5% ($12.82) at half the cost; xhigh 49.1% is the best. Start Fable at high."
+    "why_en": "Fable 5.2 high 45.3% ($6.72) ~ Opus max 45.5% ($12.82) at half the cost; xhigh 49.1% is the best. Start Fable at high.",
+    "strength": "중"
    },
    {
     "work": "review",
@@ -4511,7 +5168,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "결함 탐색에서 Opus low 는 F1 0.489 로 급락, medium 0.827. 리뷰는 low 로 내리지 말 것.",
-    "why_en": "Defect search: Opus low drops to F1 0.489 vs 0.827 at medium. Don't run reviews at low."
+    "why_en": "Defect search: Opus low drops to F1 0.489 vs 0.827 at medium. Don't run reviews at low.",
+    "strength": "중"
    },
    {
     "work": "review",
@@ -4524,7 +5182,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "F1 0.850. 예외가 많은 일일수록 effort 가 값어치를 한다.",
-    "why_en": "F1 0.850. Effort pays off most on edge-case-heavy work."
+    "why_en": "F1 0.850. Effort pays off most on edge-case-heavy work.",
+    "strength": "중"
    },
    {
     "work": "review",
@@ -4544,7 +5203,8 @@
      "docs_swepro_478:opus-5-5:high"
     ],
     "why_ko": "Fable 5.2 high F1 0.909(Opus high 0.850 의 2.4배 비용). 보안 요청은 안전장치로 다른 모델로 넘어갈 수 있음.",
-    "why_en": "Fable 5.2 high F1 0.909 (2.4x the cost of Opus high at 0.850). Security requests may fall back to another model."
+    "why_en": "Fable 5.2 high F1 0.909 (2.4x the cost of Opus high at 0.850). Security requests may fall back to another model.",
+    "strength": "중"
    },
    {
     "work": "knowledge",
@@ -4560,7 +5220,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "GDPval-AA: Sonnet high 1552 vs Opus medium 1592, AA-Briefcase: 1630 vs 1612 — 비슷한 수준을 더 싸게(AA 과제당 $1.64 vs $2.45).",
-    "why_en": "GDPval-AA: Sonnet high 1552 vs Opus medium 1592; AA-Briefcase 1630 vs 1612 - similar level for less ($1.64 vs $2.45 AA cost/task)."
+    "why_en": "GDPval-AA: Sonnet high 1552 vs Opus medium 1592; AA-Briefcase 1630 vs 1612 - similar level for less ($1.64 vs $2.45 AA cost/task).",
+    "strength": "상"
    },
    {
     "work": "knowledge",
@@ -4575,7 +5236,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "같은 medium 이면 Opus 1592 ≫ Sonnet 1329(GDPval-AA). 리서치 보고서에서도 Opus 가 2.4점 높고 비용 1.5배.",
-    "why_en": "At the same medium effort Opus 1592 >> Sonnet 1329 (GDPval-AA). Research reports: Opus +2.4 pts for 1.5x cost."
+    "why_en": "At the same medium effort Opus 1592 >> Sonnet 1329 (GDPval-AA). Research reports: Opus +2.4 pts for 1.5x cost.",
+    "strength": "상"
    },
    {
     "work": "knowledge",
@@ -4590,7 +5252,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "Opus xhigh: GDPval-AA 1839, AA-Briefcase 1753. 리서치에선 Fable 이 비용만큼 더 낫다는 측정이 없음.",
-    "why_en": "Opus xhigh: GDPval-AA 1839, AA-Briefcase 1753. No measured research gain from Fable worth its cost."
+    "why_en": "Opus xhigh: GDPval-AA 1839, AA-Briefcase 1753. No measured research gain from Fable worth its cost.",
+    "strength": "상"
    },
    {
     "work": "bulk",
@@ -4603,7 +5266,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "공식 문서: 채팅·짧은 도구 작업·대량 요청은 Haiku low. AA 과제당 $0.125.",
-    "why_en": "Docs: Haiku low for chat, short tool tasks and simple high-volume requests. AA $0.125/task."
+    "why_en": "Docs: Haiku low for chat, short tool tasks and simple high-volume requests. AA $0.125/task.",
+    "strength": "중"
    },
    {
     "work": "bulk",
@@ -4617,7 +5281,8 @@
     ],
     "alt_evidence": [],
     "why_ko": "Haiku 기본값. 에이전트 과제 93% 통과(통과당 약 $0.011), GPQA 85%(Opus 의 1/20 비용).",
-    "why_en": "Haiku default. 93% of agent tasks passed (~$0.011 per pass); GPQA 85% at ~1/20 of Opus cost."
+    "why_en": "Haiku default. 93% of agent tasks passed (~$0.011 per pass); GPQA 85% at ~1/20 of Opus cost.",
+    "strength": "중"
    },
    {
     "work": "bulk",
@@ -4631,7 +5296,280 @@
     ],
     "alt_evidence": [],
     "why_ko": "Opus 지휘 + Sonnet 서브에이전트 F1 0.831 vs Haiku 서브에이전트 0.677.",
-    "why_en": "Opus orchestrator + Sonnet subagents F1 0.831 vs Haiku subagents 0.677."
+    "why_en": "Opus orchestrator + Sonnet subagents F1 0.831 vs Haiku subagents 0.677.",
+    "strength": "중"
+   },
+   {
+    "work": "computer",
+    "preference": "cost",
+    "model": "claude-haiku-5-5",
+    "effort": "xhigh",
+    "alternative": null,
+    "evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:xhigh",
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "OSWorld 2.1 오프라인 부분집합(자사): Haiku 5.5 xhigh 67.6% · 과제당 $0.28 — Sonnet 5.5 medium(66.0% · $0.93)과 비슷한 점수를 약 3분의 1 비용에.",
+    "why_en": "OSWorld 2.1 offline subset (Anthropic): Haiku 5.5 xhigh scores like Sonnet 5.5 medium at about a third of the cost.",
+    "strength": "하"
+   },
+   {
+    "work": "computer",
+    "preference": "balanced",
+    "model": "claude-haiku-5-5",
+    "effort": "max",
+    "alternative": {
+     "model": "claude-sonnet-5-5",
+     "effort": "high"
+    },
+    "evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:max"
+    ],
+    "alt_evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:high"
+    ],
+    "why_ko": "Haiku 5.5 max 72.4% · $0.61 ≈ Sonnet 5.5 high 73.2% · $1.38 를 절반 아래 비용에. Anthropic 발표문: Haiku 5.5 는 속도 · 능력 · 가격 덕에 컴퓨터 유즈 · 브라우저 유즈에 특히 잘 맞는다. max 는 서브에이전트 effort 로는 저장되지만 settings 파일엔 저장되지 않는다.",
+    "why_en": "Haiku 5.5 max matches Sonnet 5.5 high at under half the cost; Anthropic says Haiku 5.5 suits computer and browser use. max is valid in subagent files but not in settings files.",
+    "strength": "하"
+   },
+   {
+    "work": "computer",
+    "preference": "accuracy",
+    "model": "claude-sonnet-5-5",
+    "effort": "xhigh",
+    "alternative": {
+     "model": "claude-sonnet-5-5",
+     "effort": "max"
+    },
+    "evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:xhigh"
+    ],
+    "alt_evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:max"
+    ],
+    "why_ko": "Sonnet 5.5 xhigh 81.1% · $2.22. max 는 83.9%로 2.8점 높지만 비용 2.6배($5.73). Opus 5.5 · Fable 5.2 의 같은 조건 effort 곡선은 공개되지 않았다.",
+    "why_en": "Sonnet 5.5 xhigh; max adds about 3 points at 2.6x the cost. Opus 5.5 / Fable 5.2 effort curves on this set are not published.",
+    "strength": "하"
+   },
+   {
+    "work": "browser",
+    "preference": "cost",
+    "model": "claude-haiku-5-5",
+    "effort": "xhigh",
+    "alternative": null,
+    "evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:xhigh",
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "브라우저 전용 측정이 없어 화면 조작 근거(OSWorld, Anthropic 측정)로 대신한다. OSWorld 2.1 오프라인 부분집합(자사): Haiku 5.5 xhigh 67.6% · 과제당 $0.28 — Sonnet 5.5 medium(66.0% · $0.93)과 비슷한 점수를 약 3분의 1 비용에.",
+    "why_en": "No browser benchmark for current Claude models; uses the computer-use evidence (OSWorld, Anthropic) instead. Haiku 5.5 xhigh.",
+    "strength": "하"
+   },
+   {
+    "work": "browser",
+    "preference": "balanced",
+    "model": "claude-haiku-5-5",
+    "effort": "max",
+    "alternative": {
+     "model": "claude-sonnet-5-5",
+     "effort": "high"
+    },
+    "evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:haiku-5-5:max"
+    ],
+    "alt_evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:high"
+    ],
+    "why_ko": "브라우저 전용 측정이 없어 화면 조작 근거(OSWorld, Anthropic 측정)로 대신한다. Haiku 5.5 max 72.4% · $0.61 ≈ Sonnet 5.5 high 73.2% · $1.38 를 절반 아래 비용에. Anthropic 발표문: Haiku 5.5 는 속도 · 능력 · 가격 덕에 컴퓨터 유즈 · 브라우저 유즈에 특히 잘 맞는다. max 는 서브에이전트 effort 로는 저장되지만 settings 파일엔 저장되지 않는다.",
+    "why_en": "No browser benchmark; computer-use evidence plus Anthropic's note that Haiku 5.5 suits browser use. Haiku 5.5 max.",
+    "strength": "하"
+   },
+   {
+    "work": "browser",
+    "preference": "accuracy",
+    "model": "claude-sonnet-5-5",
+    "effort": "xhigh",
+    "alternative": {
+     "model": "claude-sonnet-5-5",
+     "effort": "max"
+    },
+    "evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:xhigh"
+    ],
+    "alt_evidence": [
+     "post_haiku55:osworld_2_1_offline_subset:sonnet-5-5:max"
+    ],
+    "why_ko": "브라우저 전용 측정이 없어 화면 조작 근거(OSWorld, Anthropic 측정)로 대신한다. Sonnet 5.5 xhigh 81.1% · $2.22. max 는 83.9%로 2.8점 높지만 비용 2.6배($5.73). Opus 5.5 · Fable 5.2 의 같은 조건 effort 곡선은 공개되지 않았다.",
+    "why_en": "No browser benchmark; computer-use evidence. Sonnet 5.5 xhigh.",
+    "strength": "하"
+   },
+   {
+    "work": "video_code",
+    "preference": "cost",
+    "model": "claude-haiku-5-5",
+    "effort": "max",
+    "alternative": null,
+    "evidence": [
+     "aa_c2v:haiku-5-5:max"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Code2Video-AA(독립): Haiku 5.5 max Elo 1192 · 평가 전체 비용 $9.4 — Sonnet 5.5 max($203.0)의 약 22분의 1 비용, 품질은 한 단계 낮다. 이 시험은 max 만 측정됐다.",
+    "why_en": "Code2Video-AA (independent): Haiku 5.5 max at a small fraction of Sonnet's eval cost, one quality tier lower. Only max was measured.",
+    "strength": "상"
+   },
+   {
+    "work": "video_code",
+    "preference": "balanced",
+    "model": "claude-sonnet-5-5",
+    "effort": "max",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "max"
+    },
+    "evidence": [
+     "aa_c2v:sonnet-5-5:max"
+    ],
+    "alt_evidence": [
+     "aa_c2v:opus-5-5:max"
+    ],
+    "why_ko": "Code2Video-AA(독립): Sonnet 5.5 max 1443 — 1위 Opus 5.5 max 1536 의 약 58% 비용(평가 전체 $203.0 대 $350.9). max 만 측정됐다.",
+    "why_en": "Code2Video-AA: Sonnet 5.5 max at roughly 58% of the cost of the leader Opus 5.5 max. Only max was measured.",
+    "strength": "상"
+   },
+   {
+    "work": "video_code",
+    "preference": "accuracy",
+    "model": "claude-opus-5-5",
+    "effort": "max",
+    "alternative": null,
+    "evidence": [
+     "aa_c2v:opus-5-5:max",
+     "aa_3d:fable-5-2:max"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Code2Video-AA(독립): Opus 5.5 max 1536 — 세 회사 통틀어 1위. 코드로 만드는 3D 장면(AA-3D)은 Fable 5.2 max 1271 가 1위지만 영상 시험엔 Fable 측정이 없다.",
+    "why_en": "Code2Video-AA: Opus 5.5 max is first across all three vendors. Fable 5.2 leads AA-3D but has no Code2Video score.",
+    "strength": "상"
+   },
+   {
+    "work": "vision",
+    "preference": "cost",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "alternative": null,
+    "evidence": [
+     "aa_mmmu:opus-5-5:low",
+     "aa_mmmu:opus-5-5:max",
+     "post_fable52:chartography_no_tools:opus-5-5:low"
+    ],
+    "alt_evidence": [],
+    "why_ko": "MMMU-Pro(독립) Opus 5.5 low 84.7% — max(87.7%)와 3.0점 차. 차트 읽기(Chartography, 자사) 57.0% · 과제당 $0.02.",
+    "why_en": "MMMU-Pro (independent): Opus 5.5 low is 3 points below max; Chartography (Anthropic) at about $0.02 per task.",
+    "strength": "중"
+   },
+   {
+    "work": "vision",
+    "preference": "balanced",
+    "model": "claude-fable-5-2",
+    "effort": "low",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "medium"
+    },
+    "evidence": [
+     "post_fable52:chartography_no_tools:fable-5-2:low",
+     "post_fable52:chartography_no_tools:opus-5-5:max",
+     "aa_mka:fable-5-2:max",
+     "aa_mka:opus-5-5:max"
+    ],
+    "alt_evidence": [
+     "aa_mmmu:opus-5-5:medium",
+     "post_fable52:chartography_no_tools:opus-5-5:medium"
+    ],
+    "why_ko": "차트 읽기(Chartography, 자사): Fable 5.2 low 64.2% · $0.03 ≈ Opus 5.5 max 64.4% · $0.49. 여러 형식 자료(MKA, 독립)도 Fable 5.2 max 56.6% > Opus 5.5 max 53.0%.",
+    "why_en": "Chartography (Anthropic): Fable 5.2 low matches Opus 5.5 max at a fraction of the cost; MKA (independent) also has Fable 5.2 above Opus 5.5.",
+    "strength": "중"
+   },
+   {
+    "work": "vision",
+    "preference": "accuracy",
+    "model": "claude-fable-5-2",
+    "effort": "max",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "max"
+    },
+    "evidence": [
+     "aa_mka:fable-5-2:max",
+     "post_fable52:chartography_no_tools:fable-5-2:max"
+    ],
+    "alt_evidence": [
+     "aa_mka:opus-5-5:max"
+    ],
+    "why_ko": "MKA(독립) Fable 5.2 max 56.6% — 세 회사 통틀어 1위. 차트 읽기(자사) 73.4% · 과제당 $0.75.",
+    "why_en": "MKA (independent): Fable 5.2 max is first across all three vendors.",
+    "strength": "중"
+   },
+   {
+    "work": "science",
+    "preference": "cost",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "alternative": null,
+    "evidence": [
+     "aa_hled:opus-5-5:medium",
+     "aa_tbsci:opus-5-5:medium",
+     "aa_index:opus-5-5:medium"
+    ],
+    "alt_evidence": [],
+    "why_ko": "HLE Diamond(독립) Opus 5.5 medium 51.4% · TB-Science 43.3% · AA 과제당 $2.45.",
+    "why_en": "HLE Diamond and Terminal-Bench-Science (independent) for Opus 5.5 medium.",
+    "strength": "상"
+   },
+   {
+    "work": "science",
+    "preference": "balanced",
+    "model": "claude-fable-5-2",
+    "effort": "medium",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh"
+    },
+    "evidence": [
+     "aa_hled:fable-5-2:medium",
+     "aa_tbsci:fable-5-2:medium",
+     "aa_index:fable-5-2:medium"
+    ],
+    "alt_evidence": [
+     "aa_hled:opus-5-5:xhigh",
+     "aa_tbsci:opus-5-5:xhigh",
+     "aa_index:opus-5-5:xhigh"
+    ],
+    "why_ko": "Fable 5.2 medium HLE Diamond 66.3% · TB-Science 60.5% · AA 과제당 $3.8 ≈ Opus 5.5 xhigh(64.0% · 61.9% · $6.05)를 약 63% 비용에.",
+    "why_en": "Fable 5.2 medium roughly matches Opus 5.5 xhigh on HLE Diamond and TB-Science at about 63% of the cost.",
+    "strength": "상"
+   },
+   {
+    "work": "science",
+    "preference": "accuracy",
+    "model": "claude-fable-5-2",
+    "effort": "max",
+    "alternative": {
+     "model": "claude-opus-5-5",
+     "effort": "max"
+    },
+    "evidence": [
+     "aa_hled:fable-5-2:max",
+     "aa_fphys:fable-5-2:max",
+     "aa_tbsci:fable-5-2:max",
+     "aa_index:fable-5-2:max"
+    ],
+    "alt_evidence": [],
+    "why_ko": "Fable 5.2 max HLE Diamond 80.2% · FrontierPhysics 32.9% — 둘 다 세 회사 통틀어 1위. TB-Science 73.3% · AA 과제당 $26.54.",
+    "why_en": "Fable 5.2 max is first across all three vendors on HLE Diamond and FrontierPhysics.",
+    "strength": "상"
    }
   ],
   "plan_rules": [
@@ -4906,6 +5844,1785 @@
    "published": null,
    "kind": "operator",
    "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_hled",
+   "url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+   "title": "HLE Diamond",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_tbsci",
+   "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+   "title": "Terminal-Bench-Science (AA)",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_fphys",
+   "url": "https://artificialanalysis.ai/evaluations/frontierphysics",
+   "title": "FrontierPhysics",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_mka",
+   "url": "https://artificialanalysis.ai/evaluations/mka",
+   "title": "MKA (Multimodal Knowledge Agent)",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_mmmu",
+   "url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+   "title": "MMMU-Pro",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_code2video",
+   "url": "https://artificialanalysis.ai/evaluations/code2video-aa",
+   "title": "Code2Video-AA",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_3d",
+   "url": "https://artificialanalysis.ai/evaluations/aa-3d",
+   "title": "AA-3D v1.0",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_tb41",
+   "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+   "title": "Terminal-Bench 4.1 (AA run)",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_fc2",
+   "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+   "title": "FrontierCode 2.0 (AA implementation)",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_cai",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "title": "Coding Agent Index",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "vending",
+   "url": "https://andonlabs.com/evals/vending-bench-2",
+   "title": "Vending-Bench 2",
+   "publisher": "Andon Labs",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_cwe",
+   "url": "https://artificialanalysis.ai/evaluations/cwe-bench-aa",
+   "title": "CWE-bench-AA",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "reviewbench_site",
+   "url": "https://review-bench.ai/",
+   "title": "ReviewBench leaderboard",
+   "publisher": "GitHub (ReviewBench)",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_automation",
+   "url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+   "title": "AutomationBench-AA",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_gdppdf",
+   "url": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+   "title": "GDP.pdf (AA implementation)",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_omni",
+   "url": "https://artificialanalysis.ai/evaluations/omniscience",
+   "title": "AA-Omniscience",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "aa_lcr",
+   "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
+   "title": "AA-LCR (long context reasoning)",
+   "publisher": "Artificial Analysis",
+   "published": null,
+   "kind": "operator",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "post_63astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "title": "Introducing GPT-6.3 Astra",
+   "publisher": "OpenAI",
+   "published": null,
+   "kind": "vendor",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cx_subagents",
+   "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+   "title": "Subagents",
+   "publisher": "OpenAI docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "agy_sub",
+   "url": "https://antigravity.google/docs/subagents",
+   "title": "Antigravity: Custom subagents",
+   "publisher": "Google Antigravity docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "agy_models",
+   "url": "https://antigravity.google/docs/models",
+   "title": "Antigravity: Choose a model",
+   "publisher": "Google Antigravity docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "agy_browser",
+   "url": "https://antigravity.google/docs/browser",
+   "title": "Antigravity: Browser use",
+   "publisher": "Google Antigravity docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cx_browser",
+   "url": "https://learn.chatgpt.com/docs/browser",
+   "title": "Browser",
+   "publisher": "OpenAI docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
+  },
+  {
+   "id": "cx_computer",
+   "url": "https://learn.chatgpt.com/docs/computer-use",
+   "title": "Computer Use",
+   "publisher": "OpenAI docs",
+   "published": null,
+   "kind": "docs",
+   "checked_on": "2026-12-12"
   }
- ]
+ ],
+ "cross_vendor": {
+  "as_of": "2026-12-12",
+  "rules_ko": [
+   "회사 간 비교는 같은 운영처 · 같은 시험 판 · 같은 날(2026-12-12) 스냅샷의 값끼리만 한다(comparable = 가능 · 부분).",
+   "회사가 스스로 잰 값(vendor)과 하니스가 제각각인 보드는 나란히 보여 주되 comparable = 불가.",
+   "근거가 없는 칸은 비운다(추정값을 넣지 않는다).",
+   "각 회사 추천은 회사별 데이터셋(Claude · GPT · Gemini)의 추천표를 그대로 옮기고, 빠진 작업 유형만 1차 출처로 보강했다(from 필드).",
+   "Elo 는 같은 날 표끼리만 비교하고, 신뢰구간을 모으지 않은 시험의 근소한 차이(몇 점 · 수십 Elo)는 순위로 읽지 않는다."
+  ],
+  "grades": {
+   "상": "독립 기관 측정 · 이 작업과 직접 맞는 시험",
+   "중": "독립 종합 지수 또는 자사 측정 + 공식 문서 권장",
+   "하": "자사 측정만 · 조건이 다름 · 또는 공식 문서 권장만",
+   "없음": "이 작업을 직접 재는 공개 벤치마크를 찾지 못함"
+  },
+  "model_names": {
+   "claude-fable-5-2": "Fable 5.2",
+   "claude-opus-5-5": "Opus 5.5",
+   "claude-sonnet-5-5": "Sonnet 5.5",
+   "claude-haiku-5-5": "Haiku 5.5",
+   "gpt-6.3-astra": "GPT-6.3 Astra",
+   "gpt-6.2-sol": "GPT-6.2 Sol",
+   "gpt-6.1-terra": "GPT-6.1 Terra",
+   "gpt-6-luna": "GPT-6 Luna",
+   "gemini-4-carbon": "Gemini 4 Carbon",
+   "gemini-4-neon": "Gemini 4 Neon",
+   "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+   "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
+   "gemini-4-argon": "Gemini 4 Argon"
+  },
+  "work_types": [
+   {
+    "work": "quick",
+    "ko": "빠른 수정 · 질문",
+    "status": "가능",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "Artificial Analysis Intelligence Index v5.0.2",
+      "operator": "Artificial Analysis",
+      "unit": "index",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_index",
+      "missing": [],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "max",
+       "score": 64.8
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 64.8
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 64.0
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 61.5
+       }
+      }
+     }
+    ],
+    "budget_tops": [
+     {
+      "cap_usd_per_task": 1.0,
+      "block": "aa_index",
+      "vendor": "openai",
+      "model": "gpt-6.2-sol",
+      "model_short": "GPT-6.2 Sol",
+      "effort": "xhigh",
+      "score": 55.6,
+      "cost_usd_per_task": 0.65
+     },
+     {
+      "cap_usd_per_task": 0.25,
+      "block": "aa_index",
+      "vendor": "openai",
+      "model": "gpt-6.2-sol",
+      "model_short": "GPT-6.2 Sol",
+      "effort": "low",
+      "score": 40.6,
+      "cost_usd_per_task": 0.18
+     }
+    ],
+    "gaps_ko": [],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "grade": "상"
+     },
+     "google": {
+      "model": "gemini-4-hydrogen",
+      "effort": "medium",
+      "grade": "중"
+     }
+    }
+   },
+   {
+    "work": "feature",
+    "ko": "일상 기능 구현",
+    "status": "가능",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "Terminal-Bench 4.1 (AA 실행)",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_tb41",
+      "missing": [],
+      "top": {
+       "vendor": "openai",
+       "model": "gpt-6.3-astra",
+       "effort": "xhigh",
+       "score": 66.7
+      },
+      "best_by_vendor": {
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh",
+        "score": 66.7
+       },
+       "google": {
+        "model": "gemini-4-carbon",
+        "effort": "high",
+        "score": 66.2
+       },
+       "anthropic": {
+        "model": "claude-sonnet-5-5",
+        "effort": "max",
+        "score": 65.2
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "FrontierCode 2.0 (AA 구현)",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_fc2",
+      "missing": [],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "high",
+       "score": 49.1
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "high",
+        "score": 49.1
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 48.4
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 44.4
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "AA Coding Agent Index v2.1",
+      "operator": "Artificial Analysis",
+      "unit": "index",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_cai",
+      "missing": [],
+      "top": {
+       "vendor": "google",
+       "model": "gemini-4-neon",
+       "effort": "xhigh",
+       "score": 58.6
+      },
+      "best_by_vendor": {
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 58.6
+       },
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "xhigh",
+        "score": 58.5
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 55.3
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "orchestrator(neon-high+hydrogen-medium)",
+      "effort": "planner high / executor medium",
+      "grade": "하"
+     }
+    }
+   },
+   {
+    "work": "bugfix",
+    "ko": "버그 수정 · 디버깅",
+    "status": "가능",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "AA Coding Agent Index v2.1",
+      "operator": "Artificial Analysis",
+      "unit": "index",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_cai",
+      "missing": [],
+      "top": {
+       "vendor": "google",
+       "model": "gemini-4-neon",
+       "effort": "xhigh",
+       "score": 58.6
+      },
+      "best_by_vendor": {
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 58.6
+       },
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "xhigh",
+        "score": 58.5
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 55.3
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "Terminal-Bench 4.1 (AA 실행)",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_tb41",
+      "missing": [],
+      "top": {
+       "vendor": "openai",
+       "model": "gpt-6.3-astra",
+       "effort": "xhigh",
+       "score": 66.7
+      },
+      "best_by_vendor": {
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh",
+        "score": 66.7
+       },
+       "google": {
+        "model": "gemini-4-carbon",
+        "effort": "high",
+        "score": 66.2
+       },
+       "anthropic": {
+        "model": "claude-sonnet-5-5",
+        "effort": "max",
+        "score": 65.2
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "grade": "중"
+     }
+    }
+   },
+   {
+    "work": "longrun",
+    "ko": "긴 자율 작업 · 마이그레이션",
+    "status": "부분",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "Terminal-Bench 4.1 공식 리더보드",
+      "operator": "Terminal-Bench(Laude Institute · Stanford)",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "tbench",
+      "missing": [],
+      "top": {
+       "vendor": "openai",
+       "model": "gpt-6.3-astra",
+       "effort": "max",
+       "score": 68.18
+      },
+      "best_by_vendor": {
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 68.18
+       },
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 65.76
+       },
+       "google": {
+        "model": "gemini-4-carbon",
+        "effort": "high",
+        "score": 64.55
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "AA Coding Agent Index v2.1",
+      "operator": "Artificial Analysis",
+      "unit": "index",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_cai",
+      "missing": [],
+      "top": {
+       "vendor": "google",
+       "model": "gemini-4-neon",
+       "effort": "xhigh",
+       "score": 58.6
+      },
+      "best_by_vendor": {
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 58.6
+       },
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "xhigh",
+        "score": 58.5
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 55.3
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "Vending-Bench 2",
+      "operator": "Andon Labs",
+      "unit": "USD",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판이지만 페이지에 펼쳐진 상위 10개만 확인(나머지 67개 미확인) · effort 표기 없음",
+      "source": "vending",
+      "missing": [
+       "Fable 5.2",
+       "Opus 5.5",
+       "Haiku 5.5",
+       "GPT-6.3 Astra",
+       "GPT-6.2 Sol",
+       "GPT-6.1 Terra",
+       "GPT-6 Luna"
+      ],
+      "top": {
+       "vendor": "google",
+       "model": "gemini-4-neon",
+       "effort": "n/a",
+       "score": 16843.0
+      },
+      "best_by_vendor": {
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "n/a",
+        "score": 16843.0
+       },
+       "anthropic": {
+        "model": "claude-sonnet-5-5",
+        "effort": "n/a",
+        "score": 11165.0
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [
+     "METR 시간 지평은 이전 GPT-6 Astra 까지만 측정됐다."
+    ],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "gemini-4-carbon",
+      "effort": "high",
+      "grade": "중"
+     }
+    }
+   },
+   {
+    "work": "review",
+    "ko": "코드 리뷰 · 보안 점검",
+    "status": "불가",
+    "blocks": [
+     {
+      "kind": "proxy",
+      "name": "CWE-bench-AA",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_cwe",
+      "missing": [
+       "Fable 5.2",
+       "Sonnet 5.5",
+       "Haiku 5.5",
+       "GPT-6.3 Astra",
+       "GPT-6.1 Terra",
+       "Gemini 4 Carbon",
+       "Gemini 4 Neon",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": {
+       "vendor": "openai",
+       "model": "gpt-6.2-sol",
+       "effort": "max",
+       "score": 61.7
+      },
+      "best_by_vendor": {
+       "openai": {
+        "model": "gpt-6.2-sol",
+        "effort": "max",
+        "score": 61.7
+       },
+       "anthropic": {
+        "model": "claude-opus-5-5",
+        "effort": "max",
+        "score": 58.3
+       }
+      }
+     },
+     {
+      "kind": "proxy",
+      "name": "FrontierCode 2.0 (AA 구현)",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_fc2",
+      "missing": [],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "high",
+       "score": 49.1
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "high",
+        "score": 49.1
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 48.4
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 44.4
+       }
+      }
+     },
+     {
+      "kind": "not_comparable",
+      "name": "ReviewBench (높은 심각도 · grounded F1)",
+      "operator": "GitHub 운영 공개 보드",
+      "unit": "% F1",
+      "comparable": "불가",
+      "reason_ko": "리뷰 도구(하니스)가 제각각이고, 현재 GPT-6 계열 · Gemini 4 는 보드에 없다(GPT 는 이전 세대 5.6 Sol 만). 같은 도구 안에서는 Opus 5.5 > Sonnet 5.5.",
+      "source": "reviewbench_site",
+      "missing": [
+       "Fable 5.2",
+       "Haiku 5.5",
+       "GPT-6.3 Astra",
+       "GPT-6.2 Sol",
+       "GPT-6.1 Terra",
+       "GPT-6 Luna",
+       "Gemini 4 Carbon",
+       "Gemini 4 Neon",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": null,
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-opus-5-5",
+        "effort": "미표기",
+        "score": 73.3
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [
+     "코드 리뷰 자체를 세 회사 현재 모델로 같은 조건에서 잰 공개 시험이 없다(2026-12-12 확인).",
+     "ReviewBench 에는 Claude(제3자 리뷰 도구)와 이전 세대 GPT-5.6 만 있다.",
+     "구글 평가표의 SWE-sweep · SEC-bench Pro 는 구글이 계산하거나 옮겨 적은 값이라 회사 비교 근거로 쓰지 않는다."
+    ],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "grade": "하"
+     }
+    }
+   },
+   {
+    "work": "knowledge",
+    "ko": "문서 · 리서치 · 보고서",
+    "status": "부분",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "AA-Briefcase v1.1",
+      "operator": "Artificial Analysis",
+      "unit": "Elo",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_briefcase",
+      "missing": [],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-sonnet-5-5",
+       "effort": "max",
+       "score": 1805
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-sonnet-5-5",
+        "effort": "max",
+        "score": 1805
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 1753
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 1692
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "GDPval-AA v2.1",
+      "operator": "Artificial Analysis",
+      "unit": "Elo",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_gdpval",
+      "missing": [
+       "GPT-6.3 Astra",
+       "Gemini 4 Neon",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-opus-5-5",
+       "effort": "max",
+       "score": 1866
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-opus-5-5",
+        "effort": "max",
+        "score": 1866
+       },
+       "google": {
+        "model": "gemini-4-carbon",
+        "effort": "high",
+        "score": 1733
+       },
+       "openai": {
+        "model": "gpt-6.2-sol",
+        "effort": "max",
+        "score": 1549
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "AutomationBench-AA",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_automation",
+      "missing": [],
+      "top": {
+       "vendor": "google",
+       "model": "gemini-4-neon",
+       "effort": "xhigh",
+       "score": 79.3
+      },
+      "best_by_vendor": {
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 79.3
+       },
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 76.4
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 76.2
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "GDP.pdf",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_gdppdf",
+      "missing": [],
+      "top": {
+       "vendor": "openai",
+       "model": "gpt-6.3-astra",
+       "effort": "low",
+       "score": 33.4
+      },
+      "best_by_vendor": {
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "low",
+        "score": 33.4
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "high",
+        "score": 33.4
+       },
+       "anthropic": {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "score": 28.8
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [
+     "GDPval-AA 에 GPT-6.3 Astra · Gemini 4 Neon · Hydrogen 값이 없다(Briefcase 는 모두 있음)."
+    ],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "grade": "상"
+     }
+    }
+   },
+   {
+    "work": "bulk",
+    "ko": "대량 탐색 · 요약 서브에이전트",
+    "status": "부분",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "Artificial Analysis Intelligence Index v5.0.2",
+      "operator": "Artificial Analysis",
+      "unit": "index",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_index",
+      "missing": [],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "max",
+       "score": 64.8
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 64.8
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 64.0
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 61.5
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "AA-Omniscience 비환각률 v1.1",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_omni",
+      "missing": [],
+      "top": {
+       "vendor": "google",
+       "model": "gemini-4-carbon",
+       "effort": "medium",
+       "score": 95.8
+      },
+      "best_by_vendor": {
+       "google": {
+        "model": "gemini-4-carbon",
+        "effort": "medium",
+        "score": 95.8
+       },
+       "anthropic": {
+        "model": "claude-haiku-5-5",
+        "effort": "max",
+        "score": 65.8
+       },
+       "openai": {
+        "model": "gpt-6.1-terra",
+        "effort": "max",
+        "score": 65.5
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "AA-LCR (긴 문맥 추론)",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_lcr",
+      "missing": [
+       "GPT-6.3 Astra",
+       "GPT-6.2 Sol",
+       "Gemini 4 Carbon",
+       "Gemini 4 Neon",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-opus-5-5",
+       "effort": "max",
+       "score": 84.7
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-opus-5-5",
+        "effort": "max",
+        "score": 84.7
+       },
+       "openai": {
+        "model": "gpt-6-luna",
+        "effort": "max",
+        "score": 83.3
+       },
+       "google": {
+        "model": "gemini-3.5-flash-lite",
+        "effort": "default",
+        "score": 76.0
+       }
+      }
+     }
+    ],
+    "budget_tops": [
+     {
+      "cap_usd_per_task": 0.25,
+      "block": "aa_index",
+      "vendor": "openai",
+      "model": "gpt-6.2-sol",
+      "model_short": "GPT-6.2 Sol",
+      "effort": "low",
+      "score": 40.6,
+      "cost_usd_per_task": 0.18
+     },
+     {
+      "cap_usd_per_task": 0.1,
+      "block": "aa_index",
+      "vendor": "openai",
+      "model": "gpt-6.1-terra",
+      "model_short": "GPT-6.1 Terra",
+      "effort": "low",
+      "score": 29.4,
+      "cost_usd_per_task": 0.07
+     }
+    ],
+    "gaps_ko": [],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "gemini-4-hydrogen",
+      "effort": "low",
+      "grade": "중"
+     }
+    }
+   },
+   {
+    "work": "computer",
+    "ko": "컴퓨터 유즈(데스크톱 조작)",
+    "status": "불가",
+    "blocks": [
+     {
+      "kind": "not_comparable",
+      "name": "OSWorld 2.1 오프라인 부분집합 (각 회사 자체 측정)",
+      "operator": "각 회사",
+      "unit": "%",
+      "comparable": "불가",
+      "reason_ko": "세 회사가 각자 잰 값. Google 은 3회 중 최고값, Anthropic 은 발표문마다 부분집합 표기가 다르다. 독립 보드(OSWorld-Verified)엔 세 회사 현재 모델이 없다.",
+      "source": "post_haiku55",
+      "missing": [
+       "GPT-6.3 Astra",
+       "GPT-6.2 Sol",
+       "Gemini 4 Neon"
+      ],
+      "top": null,
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "발표 최고값",
+        "score": 89.3
+       },
+       "google": {
+        "model": "gemini-4-carbon",
+        "effort": "최고 thinking",
+        "score": 81.5
+       },
+       "openai": {
+        "model": "gpt-6.1-terra",
+        "effort": "max",
+        "score": 74.2
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [
+     "OSWorld 독립 보드(OSWorld-Verified)에 세 회사 현재 모델이 없다. 세 회사가 각자 잰 오프라인 부분집합 값만 있다."
+    ],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "grade": "하"
+     },
+     "google": {
+      "model": "gemini-4-carbon",
+      "effort": "high",
+      "grade": "하"
+     }
+    }
+   },
+   {
+    "work": "browser",
+    "ko": "브라우저 유즈(웹 확인 · 테스트)",
+    "status": "불가",
+    "blocks": [],
+    "budget_tops": [],
+    "gaps_ko": [
+     "세 회사 현재 모델을 같은 조건으로 잰 브라우저 에이전트 시험(BrowseComp · WebArena · Online-Mind2Web 등)을 찾지 못했다.",
+     "Steel 집계의 Odysseys2(라이브 웹 100과제, 출제처 보고)에 BrowserCode + Claude Opus 5.5(high) 18% 가 있으나 비교할 현재 GPT · Gemini 값이 없다.",
+     "BrowseComp 는 이전 GPT-6 Astra 91.5%(OpenAI 측정)뿐."
+    ],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "grade": "하"
+     },
+     "google": {
+      "model": "gemini-flash(browser subagent default)",
+      "effort": "기본값",
+      "grade": "없음"
+     }
+    }
+   },
+   {
+    "work": "video_code",
+    "ko": "영상 제작 — 코드로(모션그래픽 · 애니메이션)",
+    "status": "부분",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "Code2Video-AA",
+      "operator": "Artificial Analysis",
+      "unit": "Elo",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_code2video",
+      "missing": [
+       "Fable 5.2",
+       "GPT-6.3 Astra",
+       "GPT-6.2 Sol",
+       "GPT-6.1 Terra",
+       "Gemini 4 Carbon",
+       "Gemini 4 Neon",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-opus-5-5",
+       "effort": "max",
+       "score": 1536
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-opus-5-5",
+        "effort": "max",
+        "score": 1536
+       },
+       "openai": {
+        "model": "gpt-6-luna",
+        "effort": "max",
+        "score": 1030
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "AA-3D v1.0",
+      "operator": "Artificial Analysis",
+      "unit": "Elo",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_3d",
+      "missing": [
+       "GPT-6.3 Astra",
+       "GPT-6.1 Terra"
+      ],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "max",
+       "score": 1271
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 1271
+       },
+       "openai": {
+        "model": "gpt-6.2-sol",
+        "effort": "max",
+        "score": 1259
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 1246
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [
+     "Code2Video-AA 에 GPT-6.3 Astra · 6.2 Sol · 6.1 Terra, Gemini 4 Carbon · Neon · Hydrogen, Claude Fable 5.2 값이 없다.",
+     "AA-3D 에 GPT-6.3 Astra 값이 없다."
+    ],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "grade": "하"
+     },
+     "google": {
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "grade": "없음"
+     }
+    }
+   },
+   {
+    "work": "video_gen",
+    "ko": "영상 제작 — AI 영상 생성",
+    "status": "불가",
+    "blocks": [],
+    "budget_tops": [],
+    "gaps_ko": [
+     "AI 영상 생성은 언어 모델이 아니라 영상 생성 모델 몫이다. AA 텍스트 -> 영상 표(2026-12-12)에 세 회사 중 Google(Gemini Omni Flash)만 있다 — 회사 비교 불가."
+    ],
+    "other_vendor_picks": {
+     "google": {
+      "model": "Gemini Omni Flash 1.2",
+      "effort": "n/a",
+      "grade": "중"
+     }
+    }
+   },
+   {
+    "work": "vision",
+    "ko": "이미지 · 영상 · 차트 읽기(검수)",
+    "status": "부분",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "MKA (Multimodal Knowledge Agent)",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_mka",
+      "missing": [
+       "GPT-6.3 Astra",
+       "GPT-6.2 Sol",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "max",
+       "score": 56.6
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 56.6
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 56.5
+       },
+       "openai": {
+        "model": "gpt-6.1-terra",
+        "effort": "max",
+        "score": 43.8
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "MMMU-Pro",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_mmmu",
+      "missing": [
+       "Fable 5.2",
+       "Sonnet 5.5",
+       "Haiku 5.5",
+       "GPT-6.2 Sol",
+       "Gemini 4 Neon",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": {
+       "vendor": "google",
+       "model": "gemini-4-carbon",
+       "effort": "medium",
+       "score": 89.2
+      },
+      "best_by_vendor": {
+       "google": {
+        "model": "gemini-4-carbon",
+        "effort": "medium",
+        "score": 89.2
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 88.5
+       },
+       "anthropic": {
+        "model": "claude-opus-5-5",
+        "effort": "max",
+        "score": 87.7
+       }
+      }
+     },
+     {
+      "kind": "not_comparable",
+      "name": "LVBench 긴 영상 이해 (각 회사 자체 측정)",
+      "operator": "각 회사",
+      "unit": "%",
+      "comparable": "불가",
+      "reason_ko": "프레임 수 · 설정이 회사마다 다르다(구글 1FPS, OpenAI 는 지각 기능 켬). Claude 측정 없음.",
+      "source": "post_63astra",
+      "missing": [
+       "Fable 5.2",
+       "Opus 5.5",
+       "Sonnet 5.5",
+       "Haiku 5.5",
+       "GPT-6.2 Sol",
+       "GPT-6.1 Terra",
+       "GPT-6 Luna",
+       "Gemini 4 Carbon",
+       "Gemini 4 Hydrogen"
+      ],
+      "top": null,
+      "best_by_vendor": {
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "지각 켬",
+        "score": 90.6
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "최고 thinking · 1FPS",
+        "score": 89.0
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [
+     "MKA 에 GPT-6.3 Astra · 6.2 Sol 이 없고, MMMU-Pro 에 Claude 는 Opus 5.5 만 있다.",
+     "긴 영상 직접 입력(LVBench)은 OpenAI · Google 자체 측정만 있고 Claude 측정은 없다."
+    ],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "gemini-4-neon",
+      "effort": "xhigh",
+      "grade": "중"
+     }
+    }
+   },
+   {
+    "work": "science",
+    "ko": "수학 · 과학 · 데이터 분석",
+    "status": "부분",
+    "blocks": [
+     {
+      "kind": "comparable",
+      "name": "HLE Diamond",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_hled",
+      "missing": [],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "max",
+       "score": 80.2
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 80.2
+       },
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "persistent",
+        "score": 74.6
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 71.3
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "Terminal-Bench-Science (AA 실행) 0.1",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "가능",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_tbsci",
+      "missing": [],
+      "top": {
+       "vendor": "openai",
+       "model": "gpt-6.3-astra",
+       "effort": "max",
+       "score": 82.9
+      },
+      "best_by_vendor": {
+       "openai": {
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "score": 82.9
+       },
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 73.3
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 70.0
+       }
+      }
+     },
+     {
+      "kind": "comparable",
+      "name": "FrontierPhysics",
+      "operator": "Artificial Analysis",
+      "unit": "%",
+      "comparable": "부분",
+      "reason_ko": "같은 운영처 · 같은 판 · 2026-12-12 같은 날 스냅샷",
+      "source": "aa_fphys",
+      "missing": [
+       "GPT-6.3 Astra"
+      ],
+      "top": {
+       "vendor": "anthropic",
+       "model": "claude-fable-5-2",
+       "effort": "max",
+       "score": 32.9
+      },
+      "best_by_vendor": {
+       "anthropic": {
+        "model": "claude-fable-5-2",
+        "effort": "max",
+        "score": 32.9
+       },
+       "google": {
+        "model": "gemini-4-neon",
+        "effort": "xhigh",
+        "score": 24.6
+       },
+       "openai": {
+        "model": "gpt-6.2-sol",
+        "effort": "max",
+        "score": 21.8
+       }
+      }
+     }
+    ],
+    "budget_tops": [],
+    "gaps_ko": [],
+    "other_vendor_picks": {
+     "openai": {
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "grade": "중"
+     },
+     "google": {
+      "model": "gemini-4-neon",
+      "effort": "xhigh",
+      "grade": "상"
+     }
+    }
+   }
+  ]
+ },
+ "orchestration": {
+  "note_ko": "역할마다 Claude Code 서브에이전트 파일(frontmatter)의 model · effort 를 정한다. 값은 이 데이터의 추천표(성향별)에서 오고, 회사 간 비교(cross_vendor)는 다른 도구에 일을 맡길지 판단하는 참고 자료다.",
+  "note_en": "Each role maps to a work type; the subagent's model and effort come from the recommendation matrix for the chosen preference. cross_vendor is background for deciding whether another vendor's tool should take that job.",
+  "claude_code": {
+   "source": "cc_subagents",
+   "keys_ko": "서브에이전트 파일 frontmatter 의 model(sonnet · opus · haiku · fable · 전체 ID · inherit)과 effort(low · medium · high · xhigh · max, 모델마다 지원 단계가 다름). 다른 모델로 도는 서브에이전트엔 세션 effort 가 적용되지 않으니 effort 를 함께 적는다.",
+   "quotes": [
+    "| `model` | No | [Model](#choose-a-model) to use: `sonnet`, `opus`, `haiku`, `fable`, a full model ID such as `claude-opus-5-5`, or `inherit`.",
+    "| `effort` | No | Effort level when this subagent is active. Overrides the session effort level, but not the [`CLAUDE_CODE_EFFORT_LEVEL`](https://code.claude.com/docs/en/env-vars#variables) environment variable. Options: `low`, `medium`, `high`, `xhigh`, `max`; available levels depend on the model.",
+    "On another model, [that level doesn't apply](https://code.claude.com/docs/en/model-config.md#effort-level-of-subagents-and-teammates)."
+   ]
+  },
+  "roles": [
+   {
+    "role": "explorer",
+    "ko": "탐색 · 검색 · 요약(읽기 전용)",
+    "en": "Search · lookup · summarise (read-only)",
+    "work": "bulk",
+    "agent_name": "explorer",
+    "agent_description": "Read-only search across the codebase and documents: find files, collect facts, summarise. Use before making changes.",
+    "agent_body": "Search and read only; do not edit files. Return file paths and short quotes as evidence.",
+    "codex": {
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "내장 research 서브에이전트(기본) · 커스텀이면 frontmatter model: flash",
+     "grade": "중"
+    }
+   },
+   {
+    "role": "implementer",
+    "ko": "기능 구현",
+    "en": "Feature implementation",
+    "work": "feature",
+    "agent_name": "implementer",
+    "agent_description": "Implements well-scoped features and small changes, with tests.",
+    "agent_body": "Make the requested change, run the relevant tests, and report what changed.",
+    "codex": {
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "Orchestrator 의 실행(Executor) 모델 = Gemini 4 Hydrogen Medium (Settings > Models > Orchestrator Settings · CLI /model)",
+     "grade": "하"
+    }
+   },
+   {
+    "role": "debugger",
+    "ko": "버그 추적",
+    "en": "Debugging",
+    "work": "bugfix",
+    "agent_name": "debugger",
+    "agent_description": "Finds the root cause of bugs and failing tests, then fixes them.",
+    "agent_body": "Reproduce the problem first, find the root cause, fix it, and show the check that now passes.",
+    "codex": {
+     "model": "gpt-6.3-astra",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "대화의 /model 을 Gemini 4 Neon High 로 · 막히면 /boost(유료 플랜) — 서브에이전트별 thinking 지정 항목은 문서에 없음",
+     "grade": "중"
+    }
+   },
+   {
+    "role": "reviewer",
+    "ko": "리뷰 · 보안 점검",
+    "en": "Review · security",
+    "work": "review",
+    "agent_name": "reviewer",
+    "agent_description": "Reviews diffs for correctness, security issues and missing tests.",
+    "agent_body": "Review only; do not edit files. List concrete findings with file:line and severity.",
+    "codex": {
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "커스텀 서브에이전트 .agents/agents/reviewer.md 에 model: pro (pro 가 어느 모델인지는 문서에 없음)",
+     "grade": "하"
+    }
+   },
+   {
+    "role": "long_runner",
+    "ko": "긴 자율 작업 · 마이그레이션",
+    "en": "Long autonomous runs · migrations",
+    "work": "longrun",
+    "agent_name": "long-runner",
+    "agent_description": "Long autonomous work: migrations, large refactors, multi-step tasks that take more than 30 minutes.",
+    "agent_body": "Plan first, work in small verified steps, and keep a log of what is done and what is left.",
+    "codex": {
+     "model": "gpt-6.3-astra",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "별도 대화에서 /model 로 Gemini 4 Carbon High",
+     "grade": "중"
+    }
+   },
+   {
+    "role": "doc_writer",
+    "ko": "문서 · 표 · 슬라이드",
+    "en": "Docs · tables · slides",
+    "work": "knowledge",
+    "agent_name": "doc-writer",
+    "agent_description": "Writes documents, reports, tables and slides from given sources.",
+    "agent_body": "Write only from the provided sources and note where each fact came from.",
+    "codex": {
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "대화의 /model 을 Gemini 4 Neon High · 커스텀 서브에이전트면 model: pro",
+     "grade": "상"
+    }
+   },
+   {
+    "role": "computer_operator",
+    "ko": "컴퓨터 유즈(데스크톱 앱 조작)",
+    "en": "Computer use (desktop apps)",
+    "work": "computer",
+    "agent_name": "computer-operator",
+    "agent_description": "Operates desktop apps through screenshots, clicks and typing (computer use).",
+    "agent_body": "Take a screenshot before and after each action and confirm the result before moving on.",
+    "codex": {
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "grade": "하"
+    },
+    "antigravity": {
+     "setting_ko": "Antigravity 문서에 컴퓨터 유즈 서브에이전트 모델 지정 항목 없음 — Gemini 쪽 추천은 Carbon High(근거 하: 구글 자체 OSWorld 값)",
+     "grade": "하"
+    }
+   },
+   {
+    "role": "browser_checker",
+    "ko": "브라우저 확인 · 웹 테스트",
+    "en": "Browser checks · web testing",
+    "work": "browser",
+    "agent_name": "browser-checker",
+    "agent_description": "Checks web pages in a browser: reproduces UI issues, clicks through flows and collects evidence.",
+    "agent_body": "Verify each step on the page itself and report exactly what you saw.",
+    "codex": {
+     "model": "gpt-6.2-sol",
+     "effort": "medium",
+     "grade": "하"
+    },
+    "antigravity": {
+     "setting_ko": "내장 browser 서브에이전트(기본 Gemini Flash 계열) 그대로 · 다른 모델은 프롬프트로 요청",
+     "grade": "없음"
+    }
+   },
+   {
+    "role": "video_maker",
+    "ko": "코드로 영상 · 애니메이션",
+    "en": "Video / animation in code",
+    "work": "video_code",
+    "agent_name": "video-maker",
+    "agent_description": "Builds motion graphics and short videos in code (HTML/CSS/JS animation, Remotion, three.js).",
+    "agent_body": "Render the result, look at the output frames, and fix what looks wrong before reporting.",
+    "codex": {
+     "model": "gpt-6.3-astra",
+     "effort": "high",
+     "grade": "하"
+    },
+    "antigravity": {
+     "setting_ko": "대화의 /model 을 Gemini 4 Neon High (근거 없음 — Code2Video 에 Neon 값 없음)",
+     "grade": "없음"
+    }
+   },
+   {
+    "role": "visual_checker",
+    "ko": "이미지 · 영상 · 차트 검수",
+    "en": "Image · video-frame · chart checks",
+    "work": "vision",
+    "agent_name": "visual-checker",
+    "agent_description": "Reads and checks images, screenshots, charts and video frames.",
+    "agent_body": "Describe exactly what is visible and say when something cannot be read.",
+    "codex": {
+     "model": "gpt-6.3-astra",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "대화의 /model 을 Gemini 4 Neon Extra(xhigh)",
+     "grade": "중"
+    }
+   },
+   {
+    "role": "analyst",
+    "ko": "수학 · 과학 · 데이터 분석",
+    "en": "Math · science · data analysis",
+    "work": "science",
+    "agent_name": "analyst",
+    "agent_description": "Math, science and data analysis tasks.",
+    "agent_body": "Show the method and cross-check results with a second calculation where possible.",
+    "codex": {
+     "model": "gpt-6.3-astra",
+     "effort": "high",
+     "grade": "중"
+    },
+    "antigravity": {
+     "setting_ko": "대화의 /model 을 Gemini 4 Neon Extra(xhigh)",
+     "grade": "상"
+    }
+   }
+  ]
+ },
+ "other_tools": {
+  "note_ko": "Codex · Antigravity 는 공식 문서로 확인한 설정 위치만 안내한다. 이 스킬은 그 파일들을 만들거나 고치지 않는다.",
+  "note_en": "For Codex and Antigravity this skill only prints guidance confirmed in their official docs; it never creates or edits their files.",
+  "codex": {
+   "source": "cx_subagents",
+   "files": "~/.codex/agents/<name>.toml · .codex/agents/<name>.toml",
+   "keys_ko": "~/.codex/agents/*.toml · .codex/agents/*.toml 한 파일 = 서브에이전트 하나(name · description · developer_instructions 필수). model · model_reasoning_effort 를 적으면 그 값이 우선. 전역 기본값은 config.toml 의 [agents] default_subagent_model · default_subagent_reasoning_effort.",
+   "notes_ko": [
+    "Browser 는 Codex CLI · IDE 확장에서 쓸 수 없다(ChatGPT 데스크톱 앱 · 웹). Computer Use 는 ChatGPT 데스크톱 앱 기능. CLI 서브에이전트로 브라우저 일을 시키려면 공식 예시처럼 브라우저 MCP 를 부모 세션에 붙인다.",
+    "서브에이전트에 모델 · effort 를 따로 주지 않으면 부모의 모델 · effort 를 물려받는다. 모델만 고르고 effort 를 안 주면 그 모델의 기본 effort. 샌드박스 · 승인 · MCP 는 항상 부모 것을 따른다."
+   ],
+   "main": {
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "how": "~/.codex/config.toml 의 model · model_reasoning_effort"
+   }
+  },
+  "antigravity": {
+   "source": "agy_sub",
+   "files": ".agents/agents/<name>.md · ~/.gemini/config/agents/<name>.md",
+   "keys_ko": "커스텀 서브에이전트(.agents/agents/*.md · ~/.gemini/config/agents/*.md) frontmatter 의 model 은 등급만: inherit(기본) · flash · pro. 정확한 모델 이름이나 서브에이전트별 thinking 단계 항목은 문서에 없음.",
+   "notes_ko": [
+    "서브에이전트별 thinking 단계를 정하는 항목은 공식 문서에 없다(Orchestrator 만 계획 · 실행 단계를 따로 정함).",
+    "커스텀 서브에이전트는 모델 '등급'(inherit · flash · pro)만 고를 수 있다.",
+    "Gemini CLI 는 Google AI 구독으로 쓸 수 없다(2026-06-18 이후 Antigravity CLI).",
+    "browser 서브에이전트는 기본으로 Gemini Flash 계열 모델로 돈다. 다른 모델을 쓰려면 프롬프트에 요청."
+   ],
+   "main": {
+    "model": "Orchestrator(계획 Gemini 4 Neon High + 실행 Gemini 4 Hydrogen Medium)",
+    "how": "Settings > Models > Orchestrator Settings"
+   }
+  }
+ }
 }

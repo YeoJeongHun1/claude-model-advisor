@@ -1,7 +1,7 @@
 {
   "name": "model-advisor",
-  "version": "0.1.0",
-  "description": "Pick the Claude Code model and effort for your work, plan and cost/accuracy preference, from sourced benchmark data. Applies only with consent; backup + rollback.",
+  "version": "0.2.0",
+  "description": "Pick the Claude Code model and effort for your work, plan and cost/accuracy preference, and per subagent role (review, computer/browser use, video in code, docs, analysis), from sourced benchmark data with a same-condition GPT/Gemini comparison. Applies only with consent; backup + rollback.",
   "license": "MIT",
-  "keywords": ["claude-code", "model", "effort", "benchmark", "settings", "cost"]
+  "keywords": ["claude-code", "model", "effort", "benchmark", "settings", "cost", "subagents", "orchestration"]
 }
